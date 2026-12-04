@@ -116,7 +116,8 @@ const obtener = ruta => ruta.split(".").reduce((o, k) => o?.[k], vars);
 function render(texto, archivo) {
   // módulos apagados
   const MOD = { ...MODULOS, demo: DEMO, volver: !!NEGOCIO.volver, personal: !DEMO && !!MODULOS.tarjeta };
-  texto = texto.replace(/<!--@(\w+)-->([\s\S]*?)<!--\/@\1-->/g, (_, m, cuerpo) => MOD[m] ? cuerpo : "");
+  // Bloques <!--@modulo-->…<!--/@modulo-->, también anidados: se repite hasta que no quede ninguno
+  for (let antes; antes !== texto;) { antes = texto; texto = texto.replace(/<!--@(\w+)-->((?:(?!<!--@)[\s\S])*?)<!--\/@\1-->/g, (_, m, cuerpo) => MOD[m] ? cuerpo : ""); }
   // íconos:  [[ico:nombre]]  → SVG en línea (src/iconos.js)
   texto = texto.replace(/\[\[ico:([\w-]+)\]\]/g, (_, n) => icono(n) || (errores.push(`${archivo}: no existe el ícono "${n}"`), ""));
   texto = texto.replace(/\{\{\{([\w.]+)\}\}\}/g, (_, r) => {

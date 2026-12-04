@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mundo Patitas | Tienda de mascotas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Alimento NutriSource, arena, snacks, juguetes y accesorios para perros y gatos. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mx942otz">
+<link rel="icon" href="favicon.png?v=mx9433pb">
 <meta property="og:title" content="Mundo Patitas · Tienda de mascotas">
 <meta property="og:description" content="Alimento de calidad y accesorios para tu mascota, en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -369,11 +369,11 @@
 </style>
 </head>
 <body>
-<div class="barra-volver"><div class="wrap"><a href="../">← Centro Comercial Ceci's</a><!--@demo--><span>Versión de propuesta</span><!--/@demo--></div></div>
+<div class="barra-volver"><div class="wrap"><a href="../">← Centro Comercial Ceci's</a></div></div>
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mx942otz" alt="Mundo Patitas"></a>
+    <a href="#inicio"><img src="logo.png?v=mx9433pb" alt="Mundo Patitas"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Productos</a></li>
@@ -398,7 +398,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo.png?v=mx942otz" alt="Mundo Patitas – Todo para tu perro y tu gato">
+      <img class="hero-logo" src="logo.png?v=mx9433pb" alt="Mundo Patitas – Todo para tu perro y tu gato">
       <span class="tag">Centro Comercial Ceci's · Cartago</span>
       <h1><span class="script">Porque ellos</span> también merecen lo mejor.</h1>
       <p>Alimento de calidad, arena, snacks, juguetes y accesorios para perros y gatos. Armá tu pedido y pasalo a recoger.</p>
@@ -478,7 +478,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mx942otz" alt="Mundo Patitas"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mx9433pb" alt="Mundo Patitas"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -491,19 +491,7 @@
           <small id="canjes" style="color:var(--gris)"></small>
           <button class="link-sm" id="btnSalir">Usar otro número</button>
         </div>
-<!--@demo-->        <div class="demo-caja">
-          <b>DEMOSTRACIÓN</b>
-          <p>Así se ve la tarjeta. En la versión final el sello lo marca la caja con un QR de un solo uso; estos botones simulan la caja y los datos quedan solo en este celular.</p>
-          <div class="fila"><button class="btn" id="demoSello">+ Simular compra</button><button class="btn outline" id="demoCanje">Canjear premio</button></div>
-          <p id="demoMsg" style="margin:8px 0 0;color:var(--naranja-osc)"></p>
-        </div>
-        <script type="module">
-          import { demoSello, demoCanje } from "./firebase-demo.js";
-          const meta = 10, m = document.getElementById("demoMsg");
-          document.getElementById("demoSello").onclick = () => m.textContent = demoSello(meta);
-          document.getElementById("demoCanje").onclick = () => m.textContent = demoCanje(meta);
-        </script>
-<!--/@demo-->
+
       </div>
     </div>
   </div>
@@ -580,7 +568,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mx942otz" alt="Mundo Patitas">
+    <img src="logo.png?v=mx9433pb" alt="Mundo Patitas">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Mundo Patitas · Todo para tu perro y tu gato · <a href="personal.html" style="text-decoration:underline">Acceso personal</a></small>
   </div>
@@ -613,8 +601,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mx942otz";
-import { icono } from "./iconos.js?v=mx942otz";
+import * as N from "./negocio.js?v=mx9433pb";
+import { icono } from "./iconos.js?v=mx9433pb";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -912,6 +900,6 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mx942otz"></script>
+<script type="module" src="tarjeta.js?v=mx9433pb"></script>
 </body>
 </html>
