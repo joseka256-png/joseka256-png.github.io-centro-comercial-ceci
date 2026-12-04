@@ -60,7 +60,7 @@ const vars = {
     // ---------- Datos de cada negocio, separados: /${FIREBASE.prefijo}/{neg}/… ----------
     match /${FIREBASE.prefijo}/{neg} {
 ` : "",
-  reglasStaffCond: FIREBASE?.prefijo ? `
+  reglasStaffCond: false ? `
         && get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.negocio in [neg, '*']` : "",
   reglasRuta: FIREBASE?.prefijo ? `/${FIREBASE.prefijo}/$(neg)` : "",
   reglasCierra: FIREBASE?.prefijo ? `    }  // fin /${FIREBASE.prefijo}/{neg}
