@@ -46,7 +46,7 @@ export const NEGOCIO = {
     tituloScript: "Porque ellos",
     titulo: "también merecen lo mejor.",
     texto: "Alimento de calidad, arena, snacks, juguetes y accesorios para perros y gatos. Armá tu pedido y pasalo a recoger.",
-    imagen: "img/portada.jpg",
+    imagen: "img/portada.webp",
     imagenAlt: "Interior de la tienda Mundo Patitas",
     badges: [["paw-print", "Perros y gatos"], ["award", "Cliente frecuente"]]
   },
@@ -58,7 +58,7 @@ export const NEGOCIO = {
       "En Mundo Patitas encontrás lo que tu perro o tu gato necesita, en un solo lugar: alimento para cada etapa, arena, premios, collares, pecheras, juguetes y artículos de higiene.",
       "Somos distribuidores de NutriSource, alimento de alta calidad con opciones para cachorros, adultos, razas grandes, control de peso y fórmulas sin granos."
     ],
-    imagenes: [["img/tienda.jpg", "Estantes de alimento y accesorios"], ["img/tienda-2.jpg", "Arena, alimento y snacks +Q Pets en la tienda"]],
+    imagenes: [["img/tienda.webp", "Estantes de alimento y accesorios"], ["img/tienda-2.webp", "Arena, alimento y snacks +Q Pets en la tienda"]],
     stats: [["ico:paw-print", "Perros y gatos"], ["NutriSource", "Distribuidores"], ["ico:award", "Cliente frecuente"]]
   },
 
@@ -77,8 +77,8 @@ export const NEGOCIO = {
 
 // Slider debajo del header (afiche: true = arte completo, sin texto encima)
 export const PROMOS = [
-  { imagen: "img/nutrisource.jpg", alt: "NutriSource: nutrición de calidad para una vida mejor", afiche: true },
-  { imagen: "img/qpets-snacks.jpg", alt: "+Q Pets: snacks y premios naturales para consentir a tu mascota", afiche: true }
+  { imagen: "img/nutrisource.webp", alt: "NutriSource: nutrición de calidad para una vida mejor", afiche: true },
+  { imagen: "img/qpets-snacks.webp", alt: "+Q Pets: snacks y premios naturales para consentir a tu mascota", afiche: true }
 ];
 
 export const MODULOS = { tarjeta: true, granja: false };

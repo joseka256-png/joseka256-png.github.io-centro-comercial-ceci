@@ -32,8 +32,8 @@ export const NEGOCIOS = [
     nombre: "Mundo Patitas",
     categoria: "Tienda de mascotas",
     logo: "assets/img/logo-mundo-patitas.webp",
-    foto: "assets/img/mundo-patitas-tienda.jpg",
-    promo: "assets/img/nutrisource-promo.jpg",
+    foto: "assets/img/mundo-patitas-tienda.webp",
+    promo: "assets/img/nutrisource-promo.webp",
     color: "#1FA6AC", colorOsc: "#127C82", colorSuave: "#E3F6F6",
     telefono: "8880-7387",
     whatsapp: "50688807387",
@@ -46,8 +46,8 @@ export const NEGOCIOS = [
     id: "delicias-vivi",
     nombre: "Delicias Vivi",
     categoria: "Comidas rápidas · desde 2016",
-    logo: "assets/img/logo-delicias-vivi.jpg",
-    foto: "assets/img/delicias-vivi-local.jpg",
+    logo: "assets/img/logo-delicias-vivi.webp",
+    foto: "assets/img/delicias-vivi-local.webp",
     color: "#7A1F1A", colorOsc: "#561410", colorSuave: "#FFF3D6", acento: "#F5B921",
     telefono: "8847-2461",
     whatsapp: "50688472461",
@@ -90,7 +90,7 @@ export const LEALTAD = {
 //  Ejemplo:
 //  { titulo: "Feria navideña", fecha: "2026-12-20", hora: "10 a.m. a 6 p.m.",
 //    lugar: "Plazoleta de Ceci's", texto: "Ventas, música y actividades para niños.",
-//    imagen: "assets/img/eventos/feria-navidena.jpg", desde: "2026-12-05", hasta: "2026-12-20" }
+//    imagen: "assets/img/eventos/feria-navidena.webp", desde: "2026-12-05", hasta: "2026-12-20" }
 // =========================================================
 export const EVENTOS = [];
 
@@ -99,7 +99,7 @@ export const EVENTOS = [];
 // =========================================================
 export const SALON = {
   nombre: "Salón de Eventos Ceci",
-  foto: "assets/img/salon-eventos.jpg",
+  foto: "assets/img/salon-eventos.webp",
   texto: "Un espacio techado, decorado y listo para celebrar: cumpleaños, baby showers, bautizos, primeras comuniones, reuniones familiares y de empresa.",
   incluye: ["Mesas y sillas", "Decoración de telas", "Jardín vertical para fotos", "Área techada"],   // PENDIENTE: confirmar
   capacidad: "Por confirmar",                 // PENDIENTE

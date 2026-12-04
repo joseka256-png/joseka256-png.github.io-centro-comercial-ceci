@@ -41,7 +41,7 @@ export const NEGOCIO = {
     tituloScript: "Antojos",
     titulo: "hechos al momento.",
     texto: "Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's. Armá tu pedido y pasalo a recoger.",
-    imagen: "img/portada.jpg",
+    imagen: "img/portada.webp",
     imagenAlt: "Plazoleta de Delicias Vivi en Centro Comercial Ceci's",
     badges: [["hamburger", "Hecho al momento"], ["award", "Cliente frecuente"]]
   },
@@ -53,7 +53,7 @@ export const NEGOCIO = {
       "Delicias Vivi nació en 2016 con una idea sencilla: comida rápida hecha al momento, con sabor de casa y buen precio.",
       "Hoy te esperamos en la plazoleta del Centro Comercial Ceci's, un espacio techado con luces y mesas para compartir en familia o con los compas."
     ],
-    imagenes: [["img/local.jpg", "Mostrador de Delicias Vivi"], ["img/plazoleta.jpg", "Plazoleta de comidas de Ceci's"]],
+    imagenes: [["img/local.webp", "Mostrador de Delicias Vivi"], ["img/plazoleta.webp", "Plazoleta de comidas de Ceci's"]],
     stats: [["{anios}", "Años con ustedes"], ["2016", "Desde"], ["ico:award", "Cliente frecuente"]]
   },
 
