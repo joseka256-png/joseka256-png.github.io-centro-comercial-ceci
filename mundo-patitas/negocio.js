@@ -58,7 +58,7 @@ export const NEGOCIO = {
       "En Mundo Patitas encontrás lo que tu perro o tu gato necesita, en un solo lugar: alimento para cada etapa, arena, premios, collares, pecheras, juguetes y artículos de higiene.",
       "Somos distribuidores de NutriSource, alimento de alta calidad con opciones para cachorros, adultos, razas grandes, control de peso y fórmulas sin granos."
     ],
-    imagenes: [["img/tienda.jpg", "Estantes de alimento y accesorios"], ["img/nutrisource.jpg", "Línea de alimento NutriSource"]],
+    imagenes: [["img/tienda.jpg", "Estantes de alimento y accesorios"], ["img/tienda-2.jpg", "Arena, alimento y snacks +Q Pets en la tienda"]],
     stats: [["ico:paw-print", "Perros y gatos"], ["NutriSource", "Distribuidores"], ["ico:award", "Cliente frecuente"]]
   },
 
@@ -77,7 +77,8 @@ export const NEGOCIO = {
 
 // Slider debajo del header (afiche: true = arte completo, sin texto encima)
 export const PROMOS = [
-  { imagen: "img/nutrisource.jpg", alt: "NutriSource: nutrición de calidad para una vida mejor", afiche: true }
+  { imagen: "img/nutrisource.jpg", alt: "NutriSource: nutrición de calidad para una vida mejor", afiche: true },
+  { imagen: "img/qpets-snacks.jpg", alt: "+Q Pets: snacks y premios naturales para consentir a tu mascota", afiche: true }
 ];
 
 export const MODULOS = { tarjeta: true, granja: false };
