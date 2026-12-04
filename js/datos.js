@@ -83,7 +83,7 @@ export const LEALTAD = {
 
 // =========================================================
 //  EVENTOS — publicidad de la próxima actividad en Ceci's.
-//  Cada evento cuenta como uno de los 12 cambios del mes.
+//  Cada evento cuenta como uno de los 16 cambios del mes (no acumulables).
 //  Se muestra desde "desde" hasta "hasta" (AAAA-MM-DD) y se oculta solo.
 //  imagen: subir el afiche a assets/img/eventos/ (vertical u horizontal).
 //  Si no hay eventos vigentes, la sección muestra "Muy pronto".

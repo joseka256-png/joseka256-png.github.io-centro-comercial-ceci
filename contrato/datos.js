@@ -36,8 +36,8 @@ export const CONTRATO = {
   inicio: "",               // "2026-12-01" → calcula las 12 fechas de pago
   diaPago: 5,
   arranque: "",             // cobro único al firmar. "" = en blanco · 0 = no aplica
-  mensualidad: "",          // paquete completo, en colones (ej. 70000)
-  cambiosMes: 12,           // cambios incluidos por mes, para todo el sitio
+  mensualidad: 120000,      // paquete completo, en colones
+  cambiosMes: 16,           // cambios incluidos por mes, para todo el sitio (no acumulables)
   horaExtra: "",
   diasAvisoRenovacion: 30,
   diasGraciaPago: 10,

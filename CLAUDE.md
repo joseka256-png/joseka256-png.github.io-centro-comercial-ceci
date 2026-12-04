@@ -27,7 +27,7 @@ Sitio de ISCR Tech para Centro Comercial Ceci's (Cartago). Un solo dominio y hos
 2. **Un commit por ajuste**, con mensaje claro en español.
 3. **Verificar siempre:** `node construir.mjs`, servir con `python3 -m http.server` y revisar en compu (1366px) y celular (390px): capturas + consola sin errores. Probar el carrito y la tarjeta.
 4. **Cambios en la tarjeta o las reglas:** correr las pruebas de reglas antes de publicar.
-5. Cada cambio pedido por el cliente cuenta como uno de los **12 cambios del mes** (contrato).
+5. Cada cambio pedido por el cliente cuenta como uno de los **16 cambios del mes** (contrato, ₡120.000/mes). **No son acumulables**: los que no se usan en el mes se pierden.
 
 ## Producción
 
