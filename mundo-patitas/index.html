@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mundo Patitas | Tienda de mascotas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Alimento NutriSource, arena, snacks, juguetes y accesorios para perros y gatos. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mx8i476r">
+<link rel="icon" href="favicon.png?v=mx8i7xap">
 <meta property="og:title" content="Mundo Patitas · Tienda de mascotas">
 <meta property="og:description" content="Alimento de calidad y accesorios para tu mascota, en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -345,6 +345,27 @@
   .demo-caja p{font-size:.85rem;color:var(--gris);margin-bottom:10px}
   .demo-caja .fila{display:flex;gap:8px;flex-wrap:wrap}
   .demo-caja .btn{padding:9px 16px;font-size:.88rem}
+  /* Tipografías de Mundo Patitas */
+  @font-face{font-family:'Fredoka';src:url('fonts/fredoka-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Fredoka';src:url('fonts/fredoka-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Fredoka';src:url('fonts/fredoka-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Nunito';src:url('fonts/nunito-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Nunito';src:url('fonts/nunito-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:'Nunito';src:url('fonts/nunito-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Nunito';src:url('fonts/nunito-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+  body{font-family:'Nunito',system-ui,sans-serif}
+  .hero h1,.titulo h2,.about h2,.cta h2,.lealtad h3,.promo h2,.vcard .nombre{font-family:'Fredoka',sans-serif;font-weight:700;letter-spacing:0}
+  .script,.hero h1 .script,.granja-lema{font-family:'Fredoka',cursive;font-weight:600;letter-spacing:.01em}
+  
+  /* Tarjeta a color (mismo estilo del inicio del centro comercial) */
+  .vcard{background:linear-gradient(135deg,var(--primario),var(--primario-osc));box-shadow:0 30px 60px color-mix(in srgb,var(--primario-osc) 40%,transparent)}
+  .vcard::after{right:-70px;top:-90px;width:240px;height:240px;background:rgba(255,255,255,.08)}
+  .vcard small{opacity:.85}
+  .sello{border:2px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.7)}
+  .sello .i{width:58%;height:58%}
+  .sello.on{background:#fff;border:2px solid #fff;color:var(--primario);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .sello.premio{border-color:#fff;color:#fff}
+  .sello.premio.on{background:#fff;border-color:#fff;color:var(--primario)}
 </style>
 </head>
 <body>
@@ -352,7 +373,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img class="logo-cosecha" src="logo-cosecha.png?v=mx8i476r" alt="La Central · Cosecha Porcina S.A."></a>
+    <a href="#inicio"><img src="logo.png?v=mx8i7xap" alt="Mundo Patitas"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Productos</a></li>
@@ -377,7 +398,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo-cosecha.png?v=mx8i476r" alt="La Central · Cosecha Porcina S.A. – Todo para tu perro y tu gato">
+      <img class="hero-logo" src="logo.png?v=mx8i7xap" alt="Mundo Patitas – Todo para tu perro y tu gato">
       <span class="tag">Centro Comercial Ceci's · Cartago</span>
       <h1><span class="script">Porque ellos</span> también merecen lo mejor.</h1>
       <p>Alimento de calidad, arena, snacks, juguetes y accesorios para perros y gatos. Armá tu pedido y pasalo a recoger.</p>
@@ -457,7 +478,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mx8i476r" alt="Mundo Patitas"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mx8i7xap" alt="Mundo Patitas"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -559,7 +580,7 @@
 
 <footer>
   <div class="wrap">
-    <img class="logo-cosecha-pie" src="logo-cosecha.png?v=mx8i476r" alt="La Central · Cosecha Porcina S.A.">
+    <img src="logo.png?v=mx8i7xap" alt="Mundo Patitas">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Mundo Patitas · Todo para tu perro y tu gato</small>
   </div>
@@ -592,8 +613,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mx8i476r";
-import { icono } from "./iconos.js?v=mx8i476r";
+import * as N from "./negocio.js?v=mx8i7xap";
+import { icono } from "./iconos.js?v=mx8i7xap";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -891,6 +912,6 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mx8i476r"></script>
+<script type="module" src="tarjeta.js?v=mx8i7xap"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 //  Imita las funciones de Firebase que usa tarjeta.js, pero guarda
 //  todo en localStorage de este navegador. NO es para producción.
 // =========================================================
-import { NEGOCIO } from "./negocio.js?v=mx8i476r";
+import { NEGOCIO } from "./negocio.js?v=mx8i7xap";
 
 const PREFIJO = "demo_" + NEGOCIO.id + ":";
 const oyentes = new Map();
@@ -23,7 +23,10 @@ export const getFirestore = () => ({});
 export const initializeAppCheck = () => {};
 export class ReCaptchaEnterpriseProvider {}
 export const serverTimestamp = () => "__ts__";
-export const doc = (db, ...partes) => ({ ruta: partes.join("/") });
+export const collection = (db, ...partes) => ({ ruta: partes.join("/"), coleccion: true });
+export const doc = (base, ...partes) => base && base.coleccion
+  ? { ruta: base.ruta + "/" + (partes[0] || Math.random().toString(36).slice(2)) }
+  : { ruta: partes.join("/") };
 export const getDoc = async r => snap(r.ruta);
 export const setDoc = async (r, d) => escribir(r.ruta, resolverTS(d));
 export const updateDoc = async (r, d) => escribir(r.ruta, { ...(leer(r.ruta) || {}), ...resolverTS(d) });

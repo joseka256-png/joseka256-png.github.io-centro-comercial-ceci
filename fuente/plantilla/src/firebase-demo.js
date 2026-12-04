@@ -23,7 +23,10 @@ export const getFirestore = () => ({});
 export const initializeAppCheck = () => {};
 export class ReCaptchaEnterpriseProvider {}
 export const serverTimestamp = () => "__ts__";
-export const doc = (db, ...partes) => ({ ruta: partes.join("/") });
+export const collection = (db, ...partes) => ({ ruta: partes.join("/"), coleccion: true });
+export const doc = (base, ...partes) => base && base.coleccion
+  ? { ruta: base.ruta + "/" + (partes[0] || Math.random().toString(36).slice(2)) }
+  : { ruta: partes.join("/") };
 export const getDoc = async r => snap(r.ruta);
 export const setDoc = async (r, d) => escribir(r.ruta, resolverTS(d));
 export const updateDoc = async (r, d) => escribir(r.ruta, { ...(leer(r.ruta) || {}), ...resolverTS(d) });

@@ -10,6 +10,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v={{version}}";
 import { NEGOCIO } from "./negocio.js?v={{version}}";
+const ICONO_SELLO = `{{{selloIcono}}}` || "✓";   // ícono del sello lleno (NEGOCIO.tarjeta.icono)
 
 const $ = id => document.getElementById(id);
 const KEY = NEGOCIO.id + "_tel";
@@ -101,7 +102,7 @@ function pintar(t) {
   $("cProg").textContent = `${sellos} / ${LEALTAD.meta} sellos`;
   $("sellos").innerHTML = Array.from({ length: LEALTAD.meta }, (_, i) => {
     const ultimo = i === LEALTAD.meta - 1;
-    return `<div class="sello ${i < sellos ? "on" : ""} ${ultimo ? "premio" : ""}">${i < sellos ? "✓" : (ultimo ? "★" : i + 1)}</div>`;
+    return `<div class="sello ${i < sellos ? "on" : ""} ${ultimo ? "premio" : ""}">${i < sellos ? ICONO_SELLO : (ultimo ? "★" : i + 1)}</div>`;
   }).join("");
   $("premio").classList.toggle("show", sellos >= LEALTAD.meta);
   $("canjes").textContent = t && t.canjes ? `Premios canjeados: ${t.canjes}` : "";

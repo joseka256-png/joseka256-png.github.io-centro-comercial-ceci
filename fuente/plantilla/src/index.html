@@ -345,6 +345,8 @@
   .demo-caja p{font-size:.85rem;color:var(--gris);margin-bottom:10px}
   .demo-caja .fila{display:flex;gap:8px;flex-wrap:wrap}
   .demo-caja .btn{padding:9px 16px;font-size:.88rem}
+{{{fuentesCss}}}
+{{{tarjetaCss}}}
 </style>
 </head>
 <body>
@@ -352,7 +354,7 @@
 <!--/@volver-->
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img class="logo-cosecha" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A."></a>
+    <a href="#inicio"><img src="logo.png?v={{version}}" alt="{{nombre}}"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">{{menu.nav}}</a></li>
@@ -378,7 +380,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A. – {{lema}}">
+      <img class="hero-logo" src="logo.png?v={{version}}" alt="{{nombre}} – {{lema}}">
       <span class="tag">{{hero.etiqueta}}</span>
       <h1><span class="script">{{hero.tituloScript}}</span> {{hero.titulo}}</h1>
       <p>{{hero.texto}}</p>
@@ -578,7 +580,7 @@
 
 <footer>
   <div class="wrap">
-    <img class="logo-cosecha-pie" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A.">
+    <img src="logo.png?v={{version}}" alt="{{nombre}}">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> {{nombre}} · {{lema}}<!--@personal--> · <a href="personal.html" style="text-decoration:underline">Acceso personal</a><!--/@personal--></small>
   </div>

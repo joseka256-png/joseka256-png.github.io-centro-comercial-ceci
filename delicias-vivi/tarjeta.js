@@ -8,8 +8,9 @@ import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBa
   from "./firebase-demo.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "./firebase-demo.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=mx8i475l";
-import { NEGOCIO } from "./negocio.js?v=mx8i475l";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=mx8i7x91";
+import { NEGOCIO } from "./negocio.js?v=mx8i7x91";
+const ICONO_SELLO = `<svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M4 15h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4ZM5 11a7 7 0 0 1 14 0" /> <path d="M3 15l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2" /></svg>` || "✓";   // ícono del sello lleno (NEGOCIO.tarjeta.icono)
 
 const $ = id => document.getElementById(id);
 const KEY = NEGOCIO.id + "_tel";
@@ -101,7 +102,7 @@ function pintar(t) {
   $("cProg").textContent = `${sellos} / ${LEALTAD.meta} sellos`;
   $("sellos").innerHTML = Array.from({ length: LEALTAD.meta }, (_, i) => {
     const ultimo = i === LEALTAD.meta - 1;
-    return `<div class="sello ${i < sellos ? "on" : ""} ${ultimo ? "premio" : ""}">${i < sellos ? "✓" : (ultimo ? "★" : i + 1)}</div>`;
+    return `<div class="sello ${i < sellos ? "on" : ""} ${ultimo ? "premio" : ""}">${i < sellos ? ICONO_SELLO : (ultimo ? "★" : i + 1)}</div>`;
   }).join("");
   $("premio").classList.toggle("show", sellos >= LEALTAD.meta);
   $("canjes").textContent = t && t.canjes ? `Premios canjeados: ${t.canjes}` : "";

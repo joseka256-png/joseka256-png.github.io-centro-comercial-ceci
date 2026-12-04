@@ -13,6 +13,24 @@ export const NEGOCIO = {
   soporte: "ISCR Tech (iscrtech.com)",
   volver: { texto: "Centro Comercial Ceci's", enlace: "../" },
 
+  // Tipografías libres (OFL): Fredoka redondeada, estilo marcas de alimento para mascotas
+  fuentes: {
+    archivos: [
+      ["Fredoka", "fonts/fredoka-latin-400-normal.woff2", 400],
+      ["Fredoka", "fonts/fredoka-latin-600-normal.woff2", 600],
+      ["Fredoka", "fonts/fredoka-latin-700-normal.woff2", 700],
+      ["Nunito", "fonts/nunito-latin-400-normal.woff2", 400],
+      ["Nunito", "fonts/nunito-latin-600-normal.woff2", 600],
+      ["Nunito", "fonts/nunito-latin-700-normal.woff2", 700],
+      ["Nunito", "fonts/nunito-latin-800-normal.woff2", 800]
+    ],
+    titulo: "'Fredoka'", tituloPeso: 700, tituloEspacio: "0",
+    script: "'Fredoka'", scriptPeso: 600,
+    texto: "'Nunito'"
+  },
+  // Tarjeta igual a la del inicio de Ceci's: turquesa con patitas
+  tarjeta: { estilo: "color", icono: "paw-print" },
+
   seo: {
     titulo: "Mundo Patitas | Tienda de mascotas en Centro Comercial Ceci's, Cartago",
     descripcion: "Alimento NutriSource, arena, snacks, juguetes y accesorios para perros y gatos. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.",

@@ -13,6 +13,19 @@ export const NEGOCIO = {
   soporte: "ISCR Tech (iscrtech.com)",
   volver: { texto: "Centro Comercial Ceci's", enlace: "../" },
 
+  // Tipografías libres (OFL): Lobster (script de soda americana) + Anton (rótulo tipo diner, como la pizarra)
+  fuentes: {
+    archivos: [
+      ["Lobster", "fonts/lobster-latin-400-normal.woff2", 400],
+      ["Anton", "fonts/anton-latin-400-normal.woff2", 400]
+    ],
+    titulo: "'Anton'", tituloPeso: 400, tituloEspacio: ".02em",
+    script: "'Lobster'", scriptPeso: 400,
+    css: ".hero h1{text-transform:uppercase;line-height:1.08}.hero h1 .script{text-transform:none}.titulo h2{text-transform:uppercase}"
+  },
+  // Tarjeta igual a la del inicio de Ceci's: vino con hamburguesas amarillas
+  tarjeta: { estilo: "color", icono: "hamburger", relleno: "#F5B921", colorIcono: "#7A1F1A" },
+
   seo: {
     titulo: "Delicias Vivi | Comidas rápidas en Centro Comercial Ceci's, Cartago",
     descripcion: "Empanadas, hamburguesas, bocadillos y antojitos desde 2016. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.",

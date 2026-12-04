@@ -48,6 +48,26 @@ const vars = {
   ...NEGOCIO,
   version: Date.now().toString(36),   // evita que el navegador use negocio.js viejo tras un cambio
   config: { correo: "", notaPedido: "Nota para la cocina", notaPedidoEj: "Ej: sin cebolla, salsa aparte…", ...CONFIG },
+  selloIcono: NEGOCIO.tarjeta?.icono ? icono(NEGOCIO.tarjeta.icono, "i") : "",
+  tarjetaCss: NEGOCIO.tarjeta?.estilo === "color" ? `  /* Tarjeta a color (mismo estilo del inicio del centro comercial) */
+  .vcard{background:linear-gradient(135deg,var(--primario),var(--primario-osc));box-shadow:0 30px 60px color-mix(in srgb,var(--primario-osc) 40%,transparent)}
+  .vcard::after{right:-70px;top:-90px;width:240px;height:240px;background:rgba(255,255,255,.08)}
+  .vcard small{opacity:.85}
+  .sello{border:2px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.7)}
+  .sello .i{width:58%;height:58%}
+  .sello.on{background:${NEGOCIO.tarjeta.relleno || "#fff"};border:2px solid ${NEGOCIO.tarjeta.relleno || "#fff"};color:${NEGOCIO.tarjeta.colorIcono || "var(--primario)"};box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .sello.premio{border-color:#fff;color:#fff}
+  .sello.premio.on{background:${NEGOCIO.tarjeta.relleno || "#fff"};border-color:${NEGOCIO.tarjeta.relleno || "#fff"};color:${NEGOCIO.tarjeta.colorIcono || "var(--primario)"}}` : "",
+  fuentesCss: (() => {      // Tipografías propias del negocio (archivos en assets/fonts, solo licencias libres)
+    const F = NEGOCIO.fuentes; if (!F) return "";
+    const caras = (F.archivos || []).map(([fam, url, peso]) => `@font-face{font-family:'${fam}';src:url('${url}') format('woff2');font-weight:${peso};font-display:swap}`).join("\n  ");
+    return `  /* Tipografías de ${NEGOCIO.nombre} */
+  ${caras}
+  ${F.texto ? `body{font-family:${F.texto},system-ui,sans-serif}` : ""}
+  ${F.titulo ? `.hero h1,.titulo h2,.about h2,.cta h2,.lealtad h3,.promo h2,.vcard .nombre{font-family:${F.titulo},sans-serif;font-weight:${F.tituloPeso || 800};letter-spacing:${F.tituloEspacio || "-.01em"}}` : ""}
+  ${F.script ? `.script,.hero h1 .script,.granja-lema{font-family:${F.script},cursive;font-weight:${F.scriptPeso || 400};letter-spacing:.01em}` : ""}
+  ${F.css || ""}`;
+  })(),
   menu: { nav: "Menú", verBoton: "Ver menú →", buscarEj: "Buscar producto…", ...(NEGOCIO.menu || {}) },
   volver: { texto: "", enlace: "../", ...(NEGOCIO.volver || {}) },
   lealtad: { qr: false, qrMinutos: 3, esperaMinutos: 120, ...LEALTAD },

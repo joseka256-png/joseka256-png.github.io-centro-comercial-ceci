@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delicias Vivi | Comidas rápidas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Empanadas, hamburguesas, bocadillos y antojitos desde 2016. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mx8i475l">
+<link rel="icon" href="favicon.png?v=mx8i7x91">
 <meta property="og:title" content="Delicias Vivi · Comidas rápidas desde 2016">
 <meta property="og:description" content="Empanadas, hamburguesas, bocadillos y antojitos en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -345,6 +345,22 @@
   .demo-caja p{font-size:.85rem;color:var(--gris);margin-bottom:10px}
   .demo-caja .fila{display:flex;gap:8px;flex-wrap:wrap}
   .demo-caja .btn{padding:9px 16px;font-size:.88rem}
+  /* Tipografías de Delicias Vivi */
+  @font-face{font-family:'Lobster';src:url('fonts/lobster-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Anton';src:url('fonts/anton-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  
+  .hero h1,.titulo h2,.about h2,.cta h2,.lealtad h3,.promo h2,.vcard .nombre{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.02em}
+  .script,.hero h1 .script,.granja-lema{font-family:'Lobster',cursive;font-weight:400;letter-spacing:.01em}
+  .hero h1{text-transform:uppercase;line-height:1.08}.hero h1 .script{text-transform:none}.titulo h2{text-transform:uppercase}
+  /* Tarjeta a color (mismo estilo del inicio del centro comercial) */
+  .vcard{background:linear-gradient(135deg,var(--primario),var(--primario-osc));box-shadow:0 30px 60px color-mix(in srgb,var(--primario-osc) 40%,transparent)}
+  .vcard::after{right:-70px;top:-90px;width:240px;height:240px;background:rgba(255,255,255,.08)}
+  .vcard small{opacity:.85}
+  .sello{border:2px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.7)}
+  .sello .i{width:58%;height:58%}
+  .sello.on{background:#F5B921;border:2px solid #F5B921;color:#7A1F1A;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .sello.premio{border-color:#fff;color:#fff}
+  .sello.premio.on{background:#F5B921;border-color:#F5B921;color:#7A1F1A}
 </style>
 </head>
 <body>
@@ -352,7 +368,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img class="logo-cosecha" src="logo-cosecha.png?v=mx8i475l" alt="La Central · Cosecha Porcina S.A."></a>
+    <a href="#inicio"><img src="logo.png?v=mx8i7x91" alt="Delicias Vivi"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Menú</a></li>
@@ -377,7 +393,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo-cosecha.png?v=mx8i475l" alt="La Central · Cosecha Porcina S.A. – Comidas rápidas desde 2016">
+      <img class="hero-logo" src="logo.png?v=mx8i7x91" alt="Delicias Vivi – Comidas rápidas desde 2016">
       <span class="tag">Desde 2016 · Centro Comercial Ceci's</span>
       <h1><span class="script">Antojos</span> hechos al momento.</h1>
       <p>Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's. Armá tu pedido y pasalo a recoger.</p>
@@ -457,7 +473,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mx8i475l" alt="Delicias Vivi"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mx8i7x91" alt="Delicias Vivi"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -559,7 +575,7 @@
 
 <footer>
   <div class="wrap">
-    <img class="logo-cosecha-pie" src="logo-cosecha.png?v=mx8i475l" alt="La Central · Cosecha Porcina S.A.">
+    <img src="logo.png?v=mx8i7x91" alt="Delicias Vivi">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Delicias Vivi · Comidas rápidas desde 2016</small>
   </div>
@@ -592,8 +608,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mx8i475l";
-import { icono } from "./iconos.js?v=mx8i475l";
+import * as N from "./negocio.js?v=mx8i7x91";
+import { icono } from "./iconos.js?v=mx8i7x91";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -891,6 +907,6 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mx8i475l"></script>
+<script type="module" src="tarjeta.js?v=mx8i7x91"></script>
 </body>
 </html>
