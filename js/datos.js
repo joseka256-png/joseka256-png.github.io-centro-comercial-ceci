@@ -82,6 +82,19 @@ export const LEALTAD = {
 };
 
 // =========================================================
+//  EVENTOS — publicidad de la próxima actividad en Ceci's.
+//  Cada evento cuenta como uno de los 12 cambios del mes.
+//  Se muestra desde "desde" hasta "hasta" (AAAA-MM-DD) y se oculta solo.
+//  imagen: subir el afiche a assets/img/eventos/ (vertical u horizontal).
+//  Si no hay eventos vigentes, la sección muestra "Muy pronto".
+//  Ejemplo:
+//  { titulo: "Feria navideña", fecha: "2026-12-20", hora: "10 a.m. a 6 p.m.",
+//    lugar: "Plazoleta de Ceci's", texto: "Ventas, música y actividades para niños.",
+//    imagen: "assets/img/eventos/feria-navidena.jpg", desde: "2026-12-05", hasta: "2026-12-20" }
+// =========================================================
+export const EVENTOS = [];
+
+// =========================================================
 //  SALÓN DE EVENTOS CECI
 // =========================================================
 export const SALON = {

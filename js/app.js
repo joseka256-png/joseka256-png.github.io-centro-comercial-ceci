@@ -1,4 +1,4 @@
-import { CENTRO, NEGOCIOS, LEALTAD, SALON } from "./datos.js";
+import { CENTRO, NEGOCIOS, LEALTAD, SALON, EVENTOS } from "./datos.js";
 import { ico, icoWA, wa, colones } from "./iconos.js";
 
 const $ = s => document.querySelector(s);
@@ -71,6 +71,31 @@ $("#tarjetasLealtad").innerHTML = conTarjeta.map(n => {
     <div class="pie"><span>${ico("regalo").replace("<svg", '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}${esc(L.premio)}</span><b>Ver mi tarjeta →</b></div>
   </a>`;
 }).join("");
+
+// ---------- eventos ----------
+const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Costa_Rica" });   // AAAA-MM-DD
+const fechaLarga = f => { const t = new Date(f + "T12:00:00").toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" }); return t[0].toUpperCase() + t.slice(1); };
+const vigentes = (EVENTOS || []).filter(e => e && e.titulo && (!e.desde || e.desde <= hoy) && (!e.hasta || e.hasta >= hoy))
+  .sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
+$("#listaEventos").innerHTML = vigentes.length ? vigentes.map(e => `
+  <article class="evento aparecer">
+    ${e.imagen ? `<div class="ev-img"><img src="${esc(e.imagen)}" alt="${esc(e.titulo)}" loading="lazy"></div>` : ""}
+    <div class="ev-info">
+      ${e.fecha ? `<span class="ev-fecha">${ico("fiesta")} ${esc(fechaLarga(e.fecha))}${e.hora ? " · " + esc(e.hora) : ""}</span>` : ""}
+      <h3>${esc(e.titulo)}</h3>
+      ${e.lugar ? `<p class="ev-lugar">${ico("pin")} ${esc(e.lugar)}</p>` : ""}
+      ${e.texto ? `<p>${esc(e.texto)}</p>` : ""}
+      <a class="btn btn-primario" href="${wa(e.whatsapp || CENTRO.whatsapp, `Hola, quisiera información sobre "${e.titulo}" en Ceci's.`)}" target="_blank" rel="noopener">${icoWA} ${esc(e.boton || "Más información")}</a>
+    </div>
+  </article>`).join("") : `
+  <article class="evento vacio aparecer">
+    <div class="ev-info">
+      <span class="ev-fecha">${ico("fiesta")} Muy pronto</span>
+      <h3>Se viene algo en Ceci's</h3>
+      <p>Aquí vas a ver las próximas actividades del centro comercial: ferias, celebraciones y promociones especiales.</p>
+      <a class="btn btn-claro" href="#salon">¿Querés hacer tu evento aquí?</a>
+    </div>
+  </article>`;
 
 // ---------- salón ----------
 $("#salon").innerHTML = `
