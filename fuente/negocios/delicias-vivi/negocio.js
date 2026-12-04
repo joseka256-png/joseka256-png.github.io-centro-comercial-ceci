@@ -45,11 +45,11 @@ export const NEGOCIO = {
   },
 
   menu: {
-    buscarEj: "Buscar en el menú (ej. empanada, nachos)…",
+    buscarEj: "Buscar en el menú (ej. hamburguesa, chalupa)…",
     script: "Nuestro",
     titulo: "Menú",
     notaPrep: "Todo se prepara al momento · tiempo aprox.",
-    nota: "Precios de ejemplo para la propuesta (por confirmar con Delicias Vivi). Agregá productos, tocá <b>Ver pedido</b> y elegí a qué hora pasás a retirarlo."
+    nota: "Precios sujetos a cambio sin previo aviso. Agregá productos, tocá <b>Ver pedido</b> y elegí a qué hora pasás a retirarlo."
   },
 
   cta: { titulo: "¿Ya te dio hambre?", texto: "Armá tu pedido y lo tenemos listo a la hora que elijás." }
@@ -60,7 +60,7 @@ export const PROMOS = [];
 export const MODULOS = { tarjeta: true, granja: false };
 
 export const CONFIG = {
-  whatsapp: "50688472461",             // PENDIENTE: número propio de Delicias Vivi (hoy: el del centro comercial)
+  whatsapp: "50688472461",
   telefonos: ["8847-2461"],
   correo: "",
   tiempoPrep: "15–25 min",
@@ -73,43 +73,55 @@ export const CONFIG = {
   pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
 };
 
-/* MENÚ — PENDIENTE: menú real y precios (fotos de las pizarras del local) */
+/* MENÚ — pizarra del local (dic 2026). El segundo precio es "con papas".
+   PENDIENTE: confirmar Hamburguesa Vivi (₡2.100), Chalupitas y el 2.º precio de papas/nachos (puesto como "grande"). */
 const U = { unidad: "unid" };
+const cp = n => `Con papas ₡${n.toLocaleString("es-CR").replace(/\s|,/g, ".")}`;
+const gr = n => `Grande ₡${n.toLocaleString("es-CR").replace(/\s|,/g, ".")}`;
 export const MENU = {
-  "Empanadas": [
-    { titulo: "Empanadas", ico: "sandwich", ...U, platos: [
-      { nombre: "Empanada de carne", precio: 1200 },
-      { nombre: "Empanada de pollo", precio: 1200 },
-      { nombre: "Empanada de queso", precio: 1000 },
-      { nombre: "Empanada de frijol con queso", precio: 1000 }
+  "Hamburguesas": [
+    { titulo: "Hamburguesas", ico: "hamburger", sub: "Sola o con papas", ...U, platos: [
+      { nombre: "Hamburguesa corriente", precio: 1700, extra: cp(2000) },
+      { nombre: "Hamburguesa especial", precio: 2200, extra: cp(2600) },
+      { nombre: "Hamburguesa de la abuela", precio: 2800, extra: cp(3200) },
+      { nombre: "Hamburguesa súper", precio: 3200, extra: cp(3600) },
+      { nombre: "Hamburguesa Vivi", precio: 2100, extra: cp(3300) },
+      { nombre: "Hamburguesa de pechuga", precio: 3000, extra: cp(3400) },
+      { nombre: "Hamburguesa deluxe", precio: 3000 },
+      { nombre: "Torta de carne", precio: 1500 }
     ]}
   ],
-  "Hamburguesas": [
-    { titulo: "Hamburguesas", ico: "hamburger", ...U, platos: [
-      { nombre: "Hamburguesa sencilla", precio: 2800 },
-      { nombre: "Hamburguesa con queso", precio: 3200 },
-      { nombre: "Hamburguesa doble", precio: 4500 },
-      { nombre: "Combo hamburguesa + papas + fresco", precio: 4800 }
+  "Empanadas": [
+    { titulo: "Empanadas", ico: "sandwich", sub: "Sola o con papas", ...U, platos: [
+      { nombre: "Empanada de carne", precio: 1600, extra: cp(1950) },
+      { nombre: "Empanada de queso", precio: 1350, extra: cp(1700) },
+      { nombre: "Empanada de frijol", precio: 1250, extra: cp(1600) },
+      { nombre: "Empanadas arregladas", precio: 2000, extra: cp(2500) }
     ]}
   ],
   "Bocadillos": [
-    { titulo: "Bocadillos", ico: "sandwich", ...U, platos: [
-      { nombre: "Hot dog", precio: 2000 },
-      { nombre: "Sándwich de jamón y queso", precio: 2200 },
-      { nombre: "Tacos ticos (3)", precio: 2800 }
+    { titulo: "Bocadillos", ico: "sandwich", sub: "Solos o con papas", ...U, platos: [
+      { nombre: "Lápiz", precio: 2800, extra: cp(3200) },
+      { nombre: "Club sándwich", precio: 3600 },
+      { nombre: "Patacón", precio: 2700 },
+      { nombre: "Alitas (4 unidades)", precio: 3500 },
+      { nombre: "Aros de cebolla", precio: 1500 },
+      { nombre: "Quesadilla", precio: 2500, extra: cp(3000) },
+      { nombre: "Burrito", precio: 2500, extra: cp(3000) },
+      { nombre: "Chalupa", precio: 2500, extra: cp(3000) },
+      { nombre: "Chalupitas", precio: 2000, extra: cp(2500) },
+      { nombre: "Taco", precio: 1600, extra: cp(2000) },
+      { nombre: "Taco doble", precio: 2000, extra: cp(2650) },
+      { nombre: "Perro caliente", precio: 1800 }
     ]}
   ],
-  "Antojitos": [
-    { titulo: "Antojitos", ico: "flame", ...U, platos: [
-      { nombre: "Nachos", precio: 3800 },
-      { nombre: "Papas supreme", precio: 3500 },
-      { nombre: "Papas fritas", precio: 1800 }
-    ]}
-  ],
-  "Bebidas": [
-    { titulo: "Bebidas", ico: "cup-soda", ...U, platos: [
-      { nombre: "Fresco natural", precio: 1200 },
-      { nombre: "Gaseosa", precio: 1000 }
+  "Papas y antojitos": [
+    { titulo: "Papas y antojitos", ico: "flame", ...U, platos: [
+      { nombre: "Papas fritas", precio: 1650, extra: gr(2200) },
+      { nombre: "Papas supreme", precio: 2200, extra: gr(3200) },
+      { nombre: "Salchipapas", precio: 2350, extra: gr(3350) },
+      { nombre: "Doraditas", precio: 1500, extra: gr(2100) },
+      { nombre: "Nachos", precio: 2200, extra: gr(3200) }
     ]}
   ]
 };

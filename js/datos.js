@@ -35,10 +35,10 @@ export const NEGOCIOS = [
     foto: "assets/img/mundo-patitas-tienda.jpg",
     promo: "assets/img/nutrisource-promo.jpg",
     color: "#1FA6AC", colorOsc: "#127C82", colorSuave: "#E3F6F6",
-    telefono: "8880-7387",                    // PENDIENTE: confirmar que este número es de Mundo Patitas
+    telefono: "8880-7387",
     whatsapp: "50688807387",
     descripcion: "Todo para perros y gatos: alimento de calidad, arena, snacks, juguetes y accesorios. Distribuidores de NutriSource.",
-    destacados: ["Alimento NutriSource", "Arena para gato", "Snacks y premios", "Collares y pecheras", "Juguetes", "Higiene y cuidado"],
+    destacados: ["Alimento NutriSource", "Felix y Keyf", "Arena para gato", "Creamy Treats", "Rascadores", "Higiene y cuidado"],
     verPagina: "Ver productos y pedir",
     tarjeta: true
   },
@@ -49,10 +49,10 @@ export const NEGOCIOS = [
     logo: "assets/img/logo-delicias-vivi.jpg",
     foto: "assets/img/delicias-vivi-local.jpg",
     color: "#7A1F1A", colorOsc: "#561410", colorSuave: "#FFF3D6", acento: "#F5B921",
-    telefono: "8847-2461",                    // PENDIENTE: número propio de Delicias Vivi
+    telefono: "8847-2461",
     whatsapp: "50688472461",
     descripcion: "Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's.",
-    destacados: ["Empanadas", "Hamburguesas", "Bocadillos", "Nachos", "Papas supreme", "Hot dogs"],
+    destacados: ["Hamburguesas", "Empanadas", "Chalupas y burritos", "Salchipapas", "Nachos", "Papas supreme"],
     verPagina: "Ver menú y pedir",
     tarjeta: true
   },

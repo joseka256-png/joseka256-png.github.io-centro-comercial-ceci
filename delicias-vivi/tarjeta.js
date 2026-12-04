@@ -8,8 +8,8 @@ import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBa
   from "./firebase-demo.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "./firebase-demo.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=mx8i27ki";
-import { NEGOCIO } from "./negocio.js?v=mx8i27ki";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=mx8i475l";
+import { NEGOCIO } from "./negocio.js?v=mx8i475l";
 
 const $ = id => document.getElementById(id);
 const KEY = NEGOCIO.id + "_tel";

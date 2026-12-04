@@ -47,11 +47,11 @@ export const NEGOCIO = {
   menu: {
     nav: "Productos",
     verBoton: "Ver productos →",
-    buscarEj: "Buscar producto (ej. cachorro, arena, pechera)…",
+    buscarEj: "Buscar producto (ej. Felix, arena, NutriSource)…",
     script: "Nuestros",
     titulo: "Productos",
     notaPrep: "Lo alistamos en",
-    nota: "Precios de ejemplo para la propuesta (por confirmar con la tienda). Agregá productos, tocá <b>Ver pedido</b> y elegí a qué hora pasás a retirarlo."
+    nota: "Precios sujetos a cambio sin previo aviso y según existencias. Agregá productos, tocá <b>Ver pedido</b> y elegí a qué hora pasás a retirarlo."
   },
 
   cta: { titulo: "¿Ya sabés qué necesita tu mascota?", texto: "Armá tu pedido y lo tenemos listo cuando pasés." }
@@ -65,7 +65,7 @@ export const PROMOS = [
 export const MODULOS = { tarjeta: true, granja: false };
 
 export const CONFIG = {
-  whatsapp: "50688807387",             // PENDIENTE: confirmar que es el número de Mundo Patitas
+  whatsapp: "50688807387",
   telefonos: ["8880-7387"],
   correo: "",
   tiempoPrep: "10–20 min",
@@ -80,47 +80,104 @@ export const CONFIG = {
   pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
 };
 
-/* MENÚ — PENDIENTE: lista real de productos y precios de la tienda */
+/* MENÚ — precios de la lista de Mundo Patitas (dic 2026). Por ahora solo gatos.
+   PENDIENTE: productos para perro y la marca de las bolsas de 1,8 kg. */
 const U = { unidad: "unid" };
 export const MENU = {
-  "Alimento perro": [
-    { titulo: "NutriSource perro", ico: "bone", sub: "Bolsas de 2,27 kg (5 lb)", ...U, platos: [
-      { nombre: "NutriSource Cachorro raza grande", precio: 15500 },
-      { nombre: "NutriSource Adulto Small Bites", precio: 14500 },
-      { nombre: "NutriSource Pollo y arroz", precio: 13900 },
-      { nombre: "NutriSource Weight Management", precio: 14900 },
-      { nombre: "NutriSource Grain Free pollo y pavo", precio: 16900 },
-      { nombre: "NutriSource Senior", precio: 14900 }
+  "Alimento seco": [
+    { titulo: "NutriSource gato", ico: "paw-print", ...U, platos: [
+      { nombre: "NutriSource Pollo y arroz 5,4 kg", precio: 28750 },
+      { nombre: "NutriSource Pollo y arroz (por kilo)", precio: 5400, unidad: "kg", opciones: [1, 2] },
+      { nombre: "NutriSource Pollo y salmón 5,4 kg", precio: 30900 },
+      { nombre: "NutriSource Pollo y salmón (por kilo)", precio: 5750, unidad: "kg", opciones: [1, 2] }
+    ]},
+    { titulo: "1st Choice gato", ico: "paw-print", ...U, platos: [
+      { nombre: "1st Choice Skin & Coat salmón adulto 2,72 kg", precio: 15800 },
+      { nombre: "1st Choice Vitalidad interna pollo adulto 2,72 kg", precio: 12400 },
+      { nombre: "1st Choice Kitten pollo Healthy Start 2,72 kg", precio: 15100 }
+    ]},
+    { titulo: "Bolsas de 1,8 kg", ico: "package", ...U, platos: [
+      { nombre: "Pollo y salmón 1,8 kg", precio: 11300 },
+      { nombre: "Pollo y arroz 1,8 kg", precio: 10800 }
+    ]},
+    { titulo: "Gati Mar y Tierra", ico: "fish", sub: "A granel o en saco", ...U, platos: [
+      { nombre: "Gati Mar y Tierra (por kilo)", precio: 2500, unidad: "kg", opciones: [0.5, 1, 2] },
+      { nombre: "Gati Mar y Tierra saco 8 kg", precio: 18500 }
     ]}
   ],
-  "Alimento gato": [
-    { titulo: "Gatos", ico: "paw-print", ...U, platos: [
-      { nombre: "NutriSource Classic gato (pollo y arroz)", precio: 13500 },
-      { nombre: "NutriSource Grain Free gato (salmón)", precio: 15900 },
-      { nombre: "Lata Whiskas", precio: 1200 },
-      { nombre: "Sobre húmedo para gato", precio: 800 }
+  "Alimento húmedo": [
+    { titulo: "Felix pouch azul", ico: "fish", ...U, platos: [
+      { nombre: "Felix pouch Carne", precio: 775 },
+      { nombre: "Felix pouch Salmón y sardina", precio: 775 },
+      { nombre: "Felix pouch Pollo", precio: 775 },
+      { nombre: "Felix pouch Salmón", precio: 775 },
+      { nombre: "Felix pouch Pescado blanco", precio: 775 }
+    ]},
+    { titulo: "Felix pouch morado", ico: "fish", ...U, platos: [
+      { nombre: "Felix pouch Parrillada mixta", precio: 750 },
+      { nombre: "Felix pouch Pavo", precio: 750 },
+      { nombre: "Felix pouch Salmón (morado)", precio: 750 }
+    ]},
+    { titulo: "Latas", ico: "package", ...U, platos: [
+      { nombre: "Lata Felix Salmón 156 g", precio: 1300 },
+      { nombre: "Lata Pink Pollo e hígado 175 g", precio: 1750 },
+      { nombre: "Lata Pink Salmón y pato 175 g", precio: 1750 }
+    ]},
+    { titulo: "Keyf Paté Mousse 100 g", ico: "paw-print", ...U, platos: [
+      { nombre: "Keyf Mousse Kitten pollo", precio: 800 },
+      { nombre: "Keyf Mousse Pollo adulto", precio: 800 },
+      { nombre: "Keyf Mousse Atún adulto", precio: 800 },
+      { nombre: "Keyf Mousse Pollo y salmón adulto", precio: 800 },
+      { nombre: "Keyf Mousse Pollo y camarón", precio: 800 }
+    ]},
+    { titulo: "Keyf Kitten Pure 100 g", ico: "paw-print", ...U, platos: [
+      { nombre: "Keyf Kitten Pure Leche de pollo y cabra", precio: 800 },
+      { nombre: "Keyf Kitten Pure Salmón y huevas de pescado", precio: 800 },
+      { nombre: "Keyf Kitten Pure Pollo y camarón", precio: 800 },
+      { nombre: "Keyf Kitten Pure Atún y bacalao", precio: 800 },
+      { nombre: "Keyf Kitten Pure Pollo y hierbas", precio: 800 },
+      { nombre: "Keyf Kitten Pure Calabaza y pollo", precio: 800 }
+    ]},
+    { titulo: "Waldo Soups 43,9 g", ico: "cup-soda", ...U, platos: [
+      { nombre: "Waldo Soup Atún", precio: 500 },
+      { nombre: "Waldo Soup Pollo", precio: 500 },
+      { nombre: "Waldo Soup Salmón", precio: 500 }
+    ]}
+  ],
+  "Snacks": [
+    { titulo: "Creamy Treats", ico: "gift", ...U, platos: [
+      { nombre: "Creamy Treats Pollo y atún", precio: 1300 },
+      { nombre: "Creamy Treats Almejas", precio: 1300 },
+      { nombre: "Creamy Treats Atún", precio: 1300 },
+      { nombre: "Creamy Treats Pollo", precio: 1300 },
+      { nombre: "Creamy Treats Mixto", precio: 1300 },
+      { nombre: "Creamy Treats Pescado", precio: 1300 }
+    ]},
+    { titulo: "Más premios", ico: "gift", ...U, platos: [
+      { nombre: "+Q Pets Hígado de cerdo 100 g", precio: 2550 },
+      { nombre: "Salsa de carne", precio: 3520 }
     ]}
   ],
   "Arena": [
     { titulo: "Arena para gato", ico: "package", ...U, platos: [
-      { nombre: "Cat Litter +Pets 4,5 kg", precio: 4500 },
-      { nombre: "Cat Litter +Pets 9 kg", precio: 8200 }
-    ]}
-  ],
-  "Snacks": [
-    { titulo: "Premios y snacks", ico: "gift", ...U, platos: [
-      { nombre: "Huesitos masticables", precio: 2500 },
-      { nombre: "Galletas para perro", precio: 2200 },
-      { nombre: "Snack cremoso para gato", precio: 1500 }
+      { nombre: "Arena a granel (por kilo)", precio: 600, unidad: "kg", opciones: [1, 2] },
+      { nombre: "Arena aroma lavanda 5 kg", precio: 4375 },
+      { nombre: "Arena aroma manzana 5 kg", precio: 4375 },
+      { nombre: "Arena aroma limón 5 kg", precio: 4375 },
+      { nombre: "Arena Neo Clean Advance 4,15 kg", precio: 2750 },
+      { nombre: "Premium Cat Litter 10 kg", precio: 9200 },
+      { nombre: "Saco de arena Canadá 18 kg", precio: 16150 }
     ]}
   ],
   "Accesorios": [
-    { titulo: "Paseo y accesorios", ico: "store", ...U, platos: [
-      { nombre: "Collar ajustable", precio: 3500 },
-      { nombre: "Pechera", precio: 7500 },
-      { nombre: "Correa", precio: 4500 },
-      { nombre: "Juguete de hule", precio: 3000 },
-      { nombre: "Pañales de entrenamiento (paquete)", precio: 6500 }
+    { titulo: "Higiene y accesorios", ico: "store", ...U, platos: [
+      { nombre: "Shampoo para gato +Q Pets", precio: 4925 },
+      { nombre: "Toallitas húmedas Cat", precio: 1000 },
+      { nombre: "Arenero para gato", precio: 4200 },
+      { nombre: "Rascador (2 pack)", precio: 6000 },
+      { nombre: "Rascador AFP Cat Runway Scratcher", precio: 17900 },
+      { nombre: "Repuesto Pawise para rascador (2 pack)", precio: 4000 },
+      { nombre: "Juguetes", precio: "₡1.000 – ₡3.000", desc: "Varios modelos. Preguntá por WhatsApp.", sinPedido: true }
     ]}
   ]
 };
