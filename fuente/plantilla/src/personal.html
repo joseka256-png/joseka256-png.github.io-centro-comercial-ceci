@@ -268,7 +268,7 @@ import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, limit, g
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v={{version}}";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v={{version}}";
 import qrcode from "./vendor/qrcode.mjs";
 
 const $ = id => document.getElementById(id);
@@ -325,7 +325,9 @@ onAuthStateChanged(auth, async user => {
   try {
     const s = await getDoc(doc(db, "staff", user.uid));
     if (!s.exists()) throw new Error("no-staff");
-    staff = { uid: user.uid, email: user.email, nombre: s.data().nombre || user.email };
+    // Varios negocios en un proyecto: el usuario debe ser de ESTE negocio (o "*" = dueño)
+    if (RAIZ.length && ![NEGOCIO_ID, "*"].includes(s.data().negocio)) throw new Error("otro-negocio");
+    staff = { uid: user.uid, email: user.email, nombre: s.data().nombre || user.email, negocio: s.data().negocio };
     $("whoName").textContent = staff.nombre;
     mostrar(true); $("bTel").focus();
   } catch (e) {
@@ -357,7 +359,7 @@ async function buscar() {
   $("crearBox").classList.add("hidden");
   if (tel.length !== 8) return msg($("bMsg"), "Escribí un teléfono de 8 dígitos.");
   msg($("bMsg"), "Buscando…", "ok");
-  const snap = await getDoc(doc(db, "tarjetas", tel));
+  const snap = await getDoc(doc(db, ...RAIZ, "tarjetas", tel));
   if (!snap.exists()) {
     cerrarCliente(); telActual = tel;
     msg($("bMsg"), `El ${telBonito(tel)} no tiene tarjeta.`);
@@ -371,7 +373,7 @@ $("btnCrearCli").onclick = async () => {
   if (nombre.length < 3) return msg($("bMsg"), "Escribí el nombre completo.");
   if (!$("nAcepto").checked) return msg($("bMsg"), "Confirmá que el cliente aceptó el uso de sus datos.");
   try {
-    await setDoc(doc(db, "tarjetas", telActual), { nombre: nombre.slice(0, 60), telefono: telActual, sellos: 0, canjes: 0, acepto: true, aceptoFecha: serverTimestamp(), creada: serverTimestamp(), actualizada: serverTimestamp() });
+    await setDoc(doc(db, ...RAIZ, "tarjetas", telActual), { nombre: nombre.slice(0, 60), telefono: telActual, sellos: 0, canjes: 0, acepto: true, aceptoFecha: serverTimestamp(), creada: serverTimestamp(), actualizada: serverTimestamp() });
     $("crearBox").classList.add("hidden"); $("nNombre").value = ""; $("nAcepto").checked = false; msg($("bMsg"), "Tarjeta creada.", "ok");
     abrirCliente(telActual);
   } catch (e) { msg($("bMsg"), "No se pudo crear la tarjeta."); }
@@ -384,8 +386,8 @@ function cerrarCliente() {
 function abrirCliente(tel) {
   cerrarCliente(); telActual = tel;
   $("cliBox").classList.remove("hidden"); $("monto").value = ""; msg($("cliMsg"), "", "ok");
-  stopCli = onSnapshot(doc(db, "tarjetas", tel), s => { if (s.exists()) pintarCliente(s.data()); });
-  stopHist = onSnapshot(query(collection(db, "tarjetas", tel, "movimientos"), orderBy("fecha", "desc"), limit(15)), qs => {
+  stopCli = onSnapshot(doc(db, ...RAIZ, "tarjetas", tel), s => { if (s.exists()) pintarCliente(s.data()); });
+  stopHist = onSnapshot(query(collection(db, ...RAIZ, "tarjetas", tel, "movimientos"), orderBy("fecha", "desc"), limit(15)), qs => {
     $("cliHist").innerHTML = qs.empty ? '<small style="color:var(--gris)">Sin movimientos.</small>' :
       qs.docs.map(d => { const m = d.data();
         const txt = m.tipo === "sello" ? `+${m.sellosAgregados} sello${m.sellosAgregados > 1 ? "s" : ""} · ${fmt(m.monto)}`
@@ -418,7 +420,7 @@ $("btnSello").onclick = async () => {
   $("btnSello").disabled = true;
   try {
     const r = await runTransaction(db, async tx => {
-      const ref = doc(db, "tarjetas", telActual);
+      const ref = doc(db, ...RAIZ, "tarjetas", telActual);
       const s = await tx.get(ref);
       if (!s.exists()) throw new Error("no-existe");
       const c = s.data();
@@ -427,7 +429,7 @@ $("btnSello").onclick = async () => {
       if (monto >= LEALTAD.montoMinimo)
         agregar = LEALTAD.modo === "porCada" ? Math.floor(monto / LEALTAD.montoMinimo) : 1;
       agregar = Math.min(agregar, LEALTAD.meta - c.sellos);
-      const movRef = doc(collection(db, "tarjetas", telActual, "movimientos"));
+      const movRef = doc(collection(db, ...RAIZ, "tarjetas", telActual, "movimientos"));
       tx.set(movRef, { tipo: agregar ? "sello" : "sin_sello", monto, sellosAgregados: agregar,
         sellosAntes: c.sellos, sellosDespues: c.sellos + agregar,
         staffUid: staff.uid, staffNombre: staff.nombre, fecha: serverTimestamp() });
@@ -471,7 +473,7 @@ $("btnQR").onclick = async () => {
   $("btnQR").disabled = true; msg($("qMsg"), "Generando…", "ok");
   const id = codigoAleatorio();
   try {
-    await setDoc(doc(db, "codigos", id), { sellos, monto, staffUid: staff.uid, staffNombre: staff.nombre, creado: serverTimestamp(), usado: false });
+    await setDoc(doc(db, ...RAIZ, "codigos", id), { sellos, monto, staffUid: staff.uid, staffNombre: staff.nombre, creado: serverTimestamp(), usado: false });
   } catch (e) { $("btnQR").disabled = false; return msg($("qMsg"), "No se pudo generar el QR. Revisá la conexión."); }
   $("btnQR").disabled = false; msg($("qMsg"), "", "ok");
   const url = new URL(`./?c=${id}#tarjeta`, location.href).href;
@@ -489,12 +491,12 @@ $("btnQR").onclick = async () => {
       $("qrEstado").className = "qr-estado err"; $("qrEstado").textContent = "QR vencido. Generá otro si hace falta."; }
   };
   reloj(); qrTimer = setInterval(reloj, 1000);
-  qrStop = onSnapshot(doc(db, "codigos", id), async snap => {
+  qrStop = onSnapshot(doc(db, ...RAIZ, "codigos", id), async snap => {
     const c = snap.data(); if (!c || !c.usado) return;
     clearInterval(qrTimer); qrStop(); qrStop = null;
     $("qrImg").classList.add("off"); $("qrReloj").textContent = "";
     let quien = telBonito(c.usadoPor);
-    try { const t = await getDoc(doc(db, "tarjetas", c.usadoPor)); if (t.exists()) quien = `${t.data().nombre} · ${quien} (${t.data().sellos}/${LEALTAD.meta})`; } catch (e) {}
+    try { const t = await getDoc(doc(db, ...RAIZ, "tarjetas", c.usadoPor)); if (t.exists()) quien = `${t.data().nombre} · ${quien} (${t.data().sellos}/${LEALTAD.meta})`; } catch (e) {}
     $("qrEstado").className = "qr-estado ok"; $("qrEstado").textContent = "✓ Sello sumado";
     $("qrDetalle").textContent = quien;
     toast("✓ Sello por QR: " + quien);
@@ -509,10 +511,10 @@ $("btnCanje").onclick = async () => {
   $("btnCanje").disabled = true;
   try {
     await runTransaction(db, async tx => {
-      const ref = doc(db, "tarjetas", telActual);
+      const ref = doc(db, ...RAIZ, "tarjetas", telActual);
       const s = await tx.get(ref); const c = s.data();
       if (c.sellos < LEALTAD.meta) throw new Error("incompleta");
-      tx.set(doc(collection(db, "tarjetas", telActual, "movimientos")), { tipo: "canje", monto: 0, sellosAgregados: 0,
+      tx.set(doc(collection(db, ...RAIZ, "tarjetas", telActual, "movimientos")), { tipo: "canje", monto: 0, sellosAgregados: 0,
         sellosAntes: c.sellos, sellosDespues: 0, staffUid: staff.uid, staffNombre: staff.nombre, fecha: serverTimestamp() });
       tx.update(ref, { sellos: 0, canjes: (c.canjes || 0) + 1, actualizada: serverTimestamp() });
     });
@@ -526,7 +528,7 @@ let filas = [];
 async function cargarReporte() {
   $("tbClientes").innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
   try {
-    const qs = await getDocs(query(collection(db, "tarjetas"), orderBy("actualizada", "desc"), limit(500)));
+    const qs = await getDocs(query(collection(db, ...RAIZ, "tarjetas"), orderBy("actualizada", "desc"), limit(500)));
     filas = qs.docs.map(d => d.data());
     const ranking = [...filas].sort((a, b) => (b.canjes * LEALTAD.meta + b.sellos) - (a.canjes * LEALTAD.meta + a.sellos));
     $("sClientes").textContent = filas.length;
@@ -552,12 +554,12 @@ const iso = v => v && v.toDate ? v.toDate().toISOString() : v;
 $("btnRespaldo").onclick = async () => {
   $("btnRespaldo").disabled = true; msg($("respaldoMsg"), "Preparando respaldo…", "ok");
   try {
-    const qs = await getDocs(collection(db, "tarjetas"));
+    const qs = await getDocs(collection(db, ...RAIZ, "tarjetas"));
     const tarjetas = [];
     let i = 0;
     for (const d of qs.docs) {
       const t = d.data();
-      const ms = await getDocs(query(collection(db, "tarjetas", d.id, "movimientos"), orderBy("fecha", "asc")));
+      const ms = await getDocs(query(collection(db, ...RAIZ, "tarjetas", d.id, "movimientos"), orderBy("fecha", "asc")));
       tarjetas.push({ id: d.id, ...Object.fromEntries(Object.entries(t).map(([k, v]) => [k, iso(v)])),
         movimientos: ms.docs.map(m => ({ id: m.id, ...Object.fromEntries(Object.entries(m.data()).map(([k, v]) => [k, iso(v)])) })) });
       if (++i % 10 === 0) msg($("respaldoMsg"), `Preparando respaldo… ${i} de ${qs.size} clientes`, "ok");
@@ -580,7 +582,7 @@ const ESTADOS = { pendiente: "Pendiente", hecha: "Borrado hecho", rechazada: "No
 $("sTipo").onchange = () => $("sTelBox").classList.toggle("hidden", $("sTipo").value === "todo");
 async function cargarSolicitudes() {
   try {
-    const qs = await getDocs(query(collection(db, "solicitudes"), orderBy("fecha", "desc"), limit(10)));
+    const qs = await getDocs(query(collection(db, ...RAIZ, "solicitudes"), orderBy("fecha", "desc"), limit(10)));
     $("sLista").innerHTML = qs.docs.map(d => { const s = d.data();
       const que = s.tipo === "todo" ? "Todas las tarjetas" : `${s.nombre ? esc(s.nombre) + " · " : ""}${telBonito(s.tel)}`;
       return `<div class="sol"><div><b>${que}</b><br><small style="color:var(--gris)">${fFecha(s.fecha)} · ${esc(s.staffNombre)}${s.nota ? " · " + esc(s.nota) : ""}</small></div><span class="est ${esc(s.estado)}">${ESTADOS[s.estado] || esc(s.estado)}</span></div>`;
@@ -608,13 +610,13 @@ $("btnSolicitud").onclick = async () => {
   if (tipo === "tarjeta") {
     tel = soloDigitos($("sTel").value);
     if (tel.length !== 8) return msg($("sMsg"), "Escribí el teléfono del cliente (8 dígitos).");
-    try { const t = await getDoc(doc(db, "tarjetas", tel)); if (!t.exists()) return msg($("sMsg"), "No hay ninguna tarjeta con ese teléfono."); nombre = String(t.data().nombre || "").slice(0, 60); }
+    try { const t = await getDoc(doc(db, ...RAIZ, "tarjetas", tel)); if (!t.exists()) return msg($("sMsg"), "No hay ninguna tarjeta con ese teléfono."); nombre = String(t.data().nombre || "").slice(0, 60); }
     catch (e) { return msg($("sMsg"), "No se pudo revisar el teléfono. Revisá la conexión."); }
   }
   const que = tipo === "todo" ? "TODAS las tarjetas de clientes frecuentes (empezar en limpio)" : `la tarjeta de ${nombre} (${telBonito(tel)})`;
   if (!await confirmar("Solicitar borrado", `¿Pedirle a soporte que borre ${que}? Esto no se puede deshacer desde el panel.`)) return;
   $("btnSolicitud").disabled = true; msg($("sMsg"), "Enviando…", "ok");
-  const ref = doc(collection(db, "solicitudes"));
+  const ref = doc(collection(db, ...RAIZ, "solicitudes"));
   try {
     await setDoc(ref, { tipo, tel, nombre, motivo, staffUid: staff.uid, staffNombre: staff.nombre, fecha: serverTimestamp(), estado: "pendiente" });
   } catch (e) { $("btnSolicitud").disabled = false; return msg($("sMsg"), "No se pudo registrar la solicitud. Intentá de nuevo."); }

@@ -1,0 +1,22 @@
+# Pruebas de las reglas de Firestore en cada cambio de la tarjeta o de los negocios.
+# Si falla, NO publicar las reglas: alguna caja podría ver o sellar datos de otro negocio.
+name: Pruebas de reglas (tarjetas)
+on:
+  push:
+    paths: ["fuente/**", "pruebas/**", "construir.mjs", ".github/workflows/reglas.yml"]
+  workflow_dispatch:
+jobs:
+  reglas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Instalar
+        working-directory: pruebas
+        run: npm ci
+      - name: Correr pruebas con el emulador
+        working-directory: pruebas
+        run: npx firebase setup:emulators:firestore && npm test

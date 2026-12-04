@@ -2,3 +2,9 @@ contrato/salida/
 contrato/datos.local.js
 node_modules/
 .DS_Store
+fuente/negocios/*/firestore.rules
+# generados por construir.mjs (modo pruebas)
+/firebase.json
+/.firebaserc
+/firestore.rules
+firestore-debug.log

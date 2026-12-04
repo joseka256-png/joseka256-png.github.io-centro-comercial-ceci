@@ -149,7 +149,8 @@ export const LEALTAD = {
 };
 
 export const FIREBASE = {
-  demo: true,
+  demo: true,                // true = demostración en el navegador · false = Firebase real
+  prefijo: "negocios",       // un solo proyecto para todo Ceci's: negocios/<id>/tarjetas…
   config: { apiKey: "DEMO", authDomain: "", projectId: "demo-cecis", storageBucket: "", messagingSenderId: "", appId: "" },
   hostingSite: ""
 };

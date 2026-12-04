@@ -8,8 +8,8 @@ import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBa
   from "./firebase-demo.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "./firebase-demo.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY } from "./firebase-config.js?v=mx8i7xap";
-import { NEGOCIO } from "./negocio.js?v=mx8i7xap";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v=mx8ie89i";
+import { NEGOCIO } from "./negocio.js?v=mx8ie89i";
 const ICONO_SELLO = `<svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></svg>` || "✓";   // ícono del sello lleno (NEGOCIO.tarjeta.icono)
 
 const $ = id => document.getElementById(id);
@@ -50,7 +50,7 @@ async function reclamarQR(tel) {
   if (!qrPendiente || !db) return;
   const c = qrPendiente; qrPendiente = null;
   try {
-    const [cs, ts] = await Promise.all([getDoc(doc(db, "codigos", c)), getDoc(doc(db, "tarjetas", tel))]);
+    const [cs, ts] = await Promise.all([getDoc(doc(db, ...RAIZ, "codigos", c)), getDoc(doc(db, ...RAIZ, "tarjetas", tel))]);
     if (!cs.exists()) return avisoQR("Ese QR no es válido. Pedí uno nuevo en la caja.", "err");
     const q = cs.data();
     if (q.usado) return avisoQR(q.usadoPor === tel ? "Ese QR ya se usó en tu tarjeta. ✓" : "Ese QR ya fue usado. Pedí uno nuevo en la caja.", "err");
@@ -65,9 +65,9 @@ async function reclamarQR(tel) {
       return avisoQR(`Ya sumaste un sello hace poco. Podés sumar otro por QR en ${minutosTexto(Math.ceil((libre - Date.now()) / 60000))}, o pedí que te lo registren en la caja.`, "err");
     const despues = Math.min(t.sellos + q.sellos, LEALTAD.meta);
     const b = writeBatch(db);
-    b.update(doc(db, "tarjetas", tel), { sellos: despues, actualizada: serverTimestamp(), ultimoCodigo: c, ultimoQR: serverTimestamp() });
-    b.update(doc(db, "codigos", c), { usado: true, usadoPor: tel, usadoEn: serverTimestamp() });
-    b.set(doc(db, "tarjetas", tel, "movimientos", c), { tipo: "qr", monto: q.monto, sellosAgregados: despues - t.sellos,
+    b.update(doc(db, ...RAIZ, "tarjetas", tel), { sellos: despues, actualizada: serverTimestamp(), ultimoCodigo: c, ultimoQR: serverTimestamp() });
+    b.update(doc(db, ...RAIZ, "codigos", c), { usado: true, usadoPor: tel, usadoEn: serverTimestamp() });
+    b.set(doc(db, ...RAIZ, "tarjetas", tel, "movimientos", c), { tipo: "qr", monto: q.monto, sellosAgregados: despues - t.sellos,
       sellosAntes: t.sellos, sellosDespues: despues, staffUid: q.staffUid, staffNombre: q.staffNombre, fecha: serverTimestamp() });
     await b.commit();
     avisoQR(`✓ ¡Listo! Sumaste ${despues - t.sellos} sello${despues - t.sellos > 1 ? "s" : ""}. Llevás ${despues} de ${LEALTAD.meta}.`);
@@ -91,7 +91,7 @@ try {
 // Lo llama index.html cuando el cliente toca "Enviar pedido por WhatsApp".
 window.registrarPedidoWA = d => {
   if (!db) return;
-  setDoc(doc(collection(db, "pedidos")), { ...d, fecha: serverTimestamp() }).catch(() => {});
+  setDoc(doc(collection(db, ...RAIZ, "pedidos")), { ...d, fecha: serverTimestamp() }).catch(() => {});
 };
 
 // ---------- pintar tarjeta ----------
@@ -116,7 +116,7 @@ let sellosPrevios = null;
 function escuchar(tel) {
   if (dejarDeEscuchar) dejarDeEscuchar();
   sellosPrevios = null;
-  dejarDeEscuchar = onSnapshot(doc(db, "tarjetas", tel), snap => {
+  dejarDeEscuchar = onSnapshot(doc(db, ...RAIZ, "tarjetas", tel), snap => {
     if (!snap.exists()) { guardarTel(null); pintar(null); return; }
     const t = snap.data();
     if (sellosPrevios !== null && t.sellos > sellosPrevios) toast(`✓ ¡Sello agregado! Llevás ${t.sellos} de ${LEALTAD.meta}`);
@@ -133,7 +133,7 @@ $("btnConsultar").onclick = async () => {
   if (tel.length !== 8) return msg($("cMsg"), "Escribí tu teléfono de 8 dígitos.");
   $("btnConsultar").disabled = true; msg($("cMsg"), "Buscando…", "ok");
   try {
-    const snap = await getDoc(doc(db, "tarjetas", tel));
+    const snap = await getDoc(doc(db, ...RAIZ, "tarjetas", tel));
     if (snap.exists()) {
       msg($("cMsg"), "", "ok"); guardarTel(tel); escuchar(tel); reclamarQR(tel);
     } else {
@@ -152,7 +152,7 @@ $("btnCrear").onclick = async () => {
   if (!telPendiente) return;
   $("btnCrear").disabled = true;
   try {
-    await setDoc(doc(db, "tarjetas", telPendiente), {
+    await setDoc(doc(db, ...RAIZ, "tarjetas", telPendiente), {
       nombre: nombre.slice(0, 60), telefono: telPendiente, sellos: 0, canjes: 0,
       acepto: true, aceptoFecha: serverTimestamp(),
       creada: serverTimestamp(), actualizada: serverTimestamp()

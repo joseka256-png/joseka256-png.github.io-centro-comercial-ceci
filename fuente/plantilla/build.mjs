@@ -48,6 +48,30 @@ const vars = {
   ...NEGOCIO,
   version: Date.now().toString(36),   // evita que el navegador use negocio.js viejo tras un cambio
   config: { correo: "", notaPedido: "Nota para la cocina", notaPedidoEj: "Ej: sin cebolla, salsa aparte…", ...CONFIG },
+  // Varios negocios en un mismo proyecto Firebase (FIREBASE.prefijo = "negocios")
+  raizJs: FIREBASE?.prefijo ? `"${FIREBASE.prefijo}", "${NEGOCIO.id}"` : "",
+  reglasAbre: FIREBASE?.prefijo ? `    // ---------- Personal (todos los negocios) ----------
+    // /staff/{uid}: { nombre, negocio: "<id del negocio>" | "*" (dueño, ve todos) }. Se crean a mano en la consola.
+    match /staff/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // ---------- Datos de cada negocio, separados: /${FIREBASE.prefijo}/{neg}/… ----------
+    match /${FIREBASE.prefijo}/{neg} {
+` : "",
+  reglasStaffCond: FIREBASE?.prefijo ? `
+        && get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.negocio in [neg, '*']` : "",
+  reglasRuta: FIREBASE?.prefijo ? `/${FIREBASE.prefijo}/$(neg)` : "",
+  reglasCierra: FIREBASE?.prefijo ? `    }  // fin /${FIREBASE.prefijo}/{neg}
+` : "",
+  // Reglas de sellos: con varios negocios, cada uno con sus números (construir.mjs pasa LEALTAD_TODOS)
+  ...(() => {
+    const todos = FIREBASE?.prefijo && process.env.LEALTAD_TODOS ? JSON.parse(process.env.LEALTAD_TODOS) : null;
+    const L = { qrMinutos: 3, esperaMinutos: 120, ...LEALTAD };
+    const mapa = k => todos ? `{${Object.entries(todos).map(([id, l]) => `'${id}': ${l[k]}`).join(", ")}}.get(neg, 0)` : String(L[k]);
+    return { reglasMETA: mapa("meta"), reglasQRMIN: mapa("qrMinutos"), reglasESPERAMIN: mapa("esperaMinutos") };
+  })(),
   selloIcono: NEGOCIO.tarjeta?.icono ? icono(NEGOCIO.tarjeta.icono, "i") : "",
   tarjetaCss: NEGOCIO.tarjeta?.estilo === "color" ? `  /* Tarjeta a color (mismo estilo del inicio del centro comercial) */
   .vcard{background:linear-gradient(135deg,var(--primario),var(--primario-osc));box-shadow:0 30px 60px color-mix(in srgb,var(--primario-osc) 40%,transparent)}
@@ -132,7 +156,7 @@ for (const f of readdirSync(SRC)) {
 }
 
 // reglas de Firestore (fuera de dist/: no se publican como archivo)
-if (MODULOS.tarjeta && !DEMO) writeFileSync(join(RAIZ, "firestore.rules"), render(readFileSync(join(SRC, "firestore.rules"), "utf8"), "firestore.rules"));
+if (MODULOS.tarjeta && (!DEMO || process.env.REGLAS)) writeFileSync(join(RAIZ, "firestore.rules"), render(readFileSync(join(SRC, "firestore.rules"), "utf8"), "firestore.rules"));
 
 // firebase.json y .firebaserc generados desde negocio.js
 const hosting = {
@@ -146,8 +170,8 @@ const hosting = {
   ]
 };
 const firebaseJson = { hosting, ...(MODULOS.tarjeta ? { firestore: { rules: "firestore.rules" } } : {}) };
-if (!DEMO) writeFileSync(join(RAIZ, "firebase.json"), JSON.stringify(firebaseJson, null, 2) + "\n");
-if (!sinFirebase) writeFileSync(join(RAIZ, ".firebaserc"), JSON.stringify({ projects: { default: FIREBASE.config.projectId } }, null, 2) + "\n");
+if (!DEMO && !FIREBASE.prefijo) writeFileSync(join(RAIZ, "firebase.json"), JSON.stringify(firebaseJson, null, 2) + "\n");
+if (!sinFirebase && !FIREBASE.prefijo) writeFileSync(join(RAIZ, ".firebaserc"), JSON.stringify({ projects: { default: FIREBASE.config.projectId } }, null, 2) + "\n");
 
 // ---------- resultado ----------
 avisos.forEach(a => console.log("⚠️  " + a));

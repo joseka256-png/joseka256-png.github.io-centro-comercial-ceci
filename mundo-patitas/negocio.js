@@ -213,7 +213,8 @@ export const LEALTAD = {
    Producción: un proyecto Firebase para todo Ceci's, con los datos de
    cada negocio separados y su propio personal (ver README). */
 export const FIREBASE = {
-  demo: true,
+  demo: true,                // true = demostración en el navegador · false = Firebase real
+  prefijo: "negocios",       // un solo proyecto para todo Ceci's: negocios/<id>/tarjetas…
   config: { apiKey: "DEMO", authDomain: "", projectId: "demo-cecis", storageBucket: "", messagingSenderId: "", appId: "" },
   hostingSite: ""
 };

@@ -14,22 +14,22 @@ rules_version = '2';
 // =========================================================
 service cloud.firestore {
   match /databases/{database}/documents {
-
+{{{reglasAbre}}}
     function esStaff() {
       return request.auth != null
-        && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+        && exists(/databases/$(database)/documents/staff/$(request.auth.uid)){{{reglasStaffCond}}};
     }
 
     // Vienen de LEALTAD en negocio.js
-    function META() { return {{lealtad.meta}}; }
-    function QR_MIN() { return {{lealtad.qrMinutos}}; }        // minutos que dura un QR
-    function ESPERA_MIN() { return {{lealtad.esperaMinutos}}; } // minutos mínimos entre sellos por QR en la misma tarjeta
+    function META() { return {{{reglasMETA}}}; }
+    function QR_MIN() { return {{{reglasQRMIN}}}; }        // minutos que dura un QR
+    function ESPERA_MIN() { return {{{reglasESPERAMIN}}}; } // minutos mínimos entre sellos por QR en la misma tarjeta
 
-    function codigo(c) { return get(/databases/$(database)/documents/codigos/$(c)); }
-    function codigoDespues(c) { return getAfter(/databases/$(database)/documents/codigos/$(c)); }
+    function codigo(c) { return get(/databases/$(database)/documents{{{reglasRuta}}}/codigos/$(c)); }
+    function codigoDespues(c) { return getAfter(/databases/$(database)/documents{{{reglasRuta}}}/codigos/$(c)); }
     // El QR c está vigente, sin usar, y en este mismo lote queda marcado como usado por la tarjeta tel
     function qrValidoPara(c, tel) {
-      return exists(/databases/$(database)/documents/codigos/$(c))
+      return exists(/databases/$(database)/documents{{{reglasRuta}}}/codigos/$(c))
         && codigo(c).data.usado == false
         && request.time < codigo(c).data.creado + duration.value(QR_MIN(), 'm')
         && codigoDespues(c).data.usado == true
@@ -121,8 +121,8 @@ service cloud.firestore {
           && request.resource.data.monto == codigo(mov).data.monto
           && request.resource.data.staffUid == codigo(mov).data.staffUid
           && request.resource.data.staffNombre == codigo(mov).data.staffNombre
-          && request.resource.data.sellosAntes == get(/databases/$(database)/documents/tarjetas/$(tel)).data.sellos
-          && request.resource.data.sellosDespues == getAfter(/databases/$(database)/documents/tarjetas/$(tel)).data.sellos
+          && request.resource.data.sellosAntes == get(/databases/$(database)/documents{{{reglasRuta}}}/tarjetas/$(tel)).data.sellos
+          && request.resource.data.sellosDespues == getAfter(/databases/$(database)/documents{{{reglasRuta}}}/tarjetas/$(tel)).data.sellos
           && request.resource.data.sellosAgregados == request.resource.data.sellosDespues - request.resource.data.sellosAntes
           && request.resource.data.fecha == request.time;
         allow update, delete: if false;
@@ -152,8 +152,8 @@ service cloud.firestore {
         && request.resource.data.usadoEn == request.time
         && request.resource.data.usadoPor is string
         && request.resource.data.usadoPor.matches('^[0-9]{8}$')
-        && getAfter(/databases/$(database)/documents/tarjetas/$(request.resource.data.usadoPor)).data.ultimoCodigo == c
-        && getAfter(/databases/$(database)/documents/tarjetas/$(request.resource.data.usadoPor)).data.ultimoQR == request.time;
+        && getAfter(/databases/$(database)/documents{{{reglasRuta}}}/tarjetas/$(request.resource.data.usadoPor)).data.ultimoCodigo == c
+        && getAfter(/databases/$(database)/documents{{{reglasRuta}}}/tarjetas/$(request.resource.data.usadoPor)).data.ultimoQR == request.time;
       allow delete: if false;
     }
 
@@ -190,6 +190,7 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+{{{reglasCierra}}}
     // Todo lo demás: cerrado
     match /{document=**} {
       allow read, write: if false;

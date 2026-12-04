@@ -3,7 +3,8 @@
 //  Imita las funciones de Firebase que usa tarjeta.js, pero guarda
 //  todo en localStorage de este navegador. NO es para producción.
 // =========================================================
-import { NEGOCIO } from "./negocio.js?v={{version}}";
+import { NEGOCIO, FIREBASE } from "./negocio.js?v={{version}}";
+const BASE = FIREBASE && FIREBASE.prefijo ? `${FIREBASE.prefijo}/${NEGOCIO.id}/` : "";
 
 const PREFIJO = "demo_" + NEGOCIO.id + ":";
 const oyentes = new Map();
@@ -49,15 +50,15 @@ export function writeBatch() {
 const telActual = () => { try { return localStorage.getItem(NEGOCIO.id + "_tel"); } catch { return null; } };
 export function demoSello(meta) {
   const tel = telActual(); if (!tel) return "Primero creá o consultá una tarjeta.";
-  const t = leer("tarjetas/" + tel); if (!t) return "Primero creá o consultá una tarjeta.";
+  const t = leer(BASE + "tarjetas/" + tel); if (!t) return "Primero creá o consultá una tarjeta.";
   if (t.sellos >= meta) return "La tarjeta está llena: canjeá el premio.";
-  escribir("tarjetas/" + tel, { ...t, sellos: t.sellos + 1, actualizada: ahora() });
+  escribir(BASE + "tarjetas/" + tel, { ...t, sellos: t.sellos + 1, actualizada: ahora() });
   return "";
 }
 export function demoCanje(meta) {
-  const tel = telActual(); const t = tel && leer("tarjetas/" + tel);
+  const tel = telActual(); const t = tel && leer(BASE + "tarjetas/" + tel);
   if (!t) return "Primero creá o consultá una tarjeta.";
   if (t.sellos < meta) return `Faltan ${meta - t.sellos} sellos para el premio.`;
-  escribir("tarjetas/" + tel, { ...t, sellos: 0, canjes: (t.canjes || 0) + 1, actualizada: ahora() });
+  escribir(BASE + "tarjetas/" + tel, { ...t, sellos: 0, canjes: (t.canjes || 0) + 1, actualizada: ahora() });
   return "";
 }
