@@ -12,10 +12,11 @@ import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebas
 import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, Timestamp } from "firebase/firestore";
 import { LEALTAD as LP } from "../fuente/negocios/mundo-patitas/negocio.js";
 import { LEALTAD as LV } from "../fuente/negocios/delicias-vivi/negocio.js";
+import { LEALTAD as LK } from "../fuente/negocios/detalles-kreativos/negocio.js";
 
-const META = { "mundo-patitas": LP.meta, "delicias-vivi": LV.meta };
+const META = { "mundo-patitas": LP.meta, "delicias-vivi": LV.meta, "detalles-kreativos": LK.meta };
 const QR_MIN = { "mundo-patitas": LP.qrMinutos ?? 3, "delicias-vivi": LV.qrMinutos ?? 3 };
-const MP = "mundo-patitas", DV = "delicias-vivi";
+const MP = "mundo-patitas", DV = "delicias-vivi", DK = "detalles-kreativos";
 const TEL = "88887777", OTRO = "88886666";
 let env;
 
@@ -37,8 +38,9 @@ beforeEach(async () => {
     const db = ctx.firestore();
     await setDoc(doc(db, "staff", "cajaMP"), { nombre: "Caja Mundo Patitas", negocio: MP });
     await setDoc(doc(db, "staff", "cajaDV"), { nombre: "Caja Delicias Vivi", negocio: DV });
+    await setDoc(doc(db, "staff", "cajaDK"), { nombre: "Caja Detalles Kreativos", negocio: DK });
     await setDoc(doc(db, "staff", "duenio"), { nombre: "Dueño", negocio: "*" });
-    for (const neg of [MP, DV]) for (const t of [TEL, OTRO])
+    for (const neg of [MP, DV, DK]) for (const t of [TEL, OTRO])
       await setDoc(ref(db, neg, "tarjetas", t), { nombre: "Cliente " + t, telefono: t, sellos: 2, canjes: 0, acepto: true,
         aceptoFecha: Timestamp.now(), creada: Timestamp.now(), actualizada: Timestamp.now() });
   });
@@ -150,4 +152,18 @@ test("nadie puede borrar tarjetas desde la web", async () => {
 test("nada fuera de negocios/ y staff/ es accesible", async () => {
   await assertFails(setDoc(doc(cliente(), "tarjetas", TEL), { x: 1 }));
   await assertFails(getDoc(doc(como("duenio"), "otra", "cosa")));
+});
+
+// ---------- Tercer negocio: Detalles Kreativos ----------
+test("Detalles Kreativos sella solo en su negocio, y los otros no sellan en el suyo", async () => {
+  await assertSucceeds(sumarSello(como("cajaDK"), DK, TEL));
+  await assertFails(sumarSello(como("cajaDK"), MP, TEL));
+  await assertFails(sumarSello(como("cajaDK"), DV, TEL));
+  await assertFails(sumarSello(como("cajaMP"), DK, TEL));
+  await assertFails(getDocs(collection(como("cajaDV"), ...R(DK, "tarjetas"))));
+});
+
+test("Detalles Kreativos respeta su propia meta de sellos", async () => {
+  await assertSucceeds(sumarSello(como("cajaDK"), DK, TEL, META[DK]));
+  await assertFails(sumarSello(como("cajaDK"), DK, OTRO, META[DK] + 1));
 });

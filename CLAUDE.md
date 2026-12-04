@@ -1,25 +1,27 @@
 # CLAUDE.md — Centro Comercial Ceci's
 
-Sitio de ISCR Tech para Centro Comercial Ceci's (Cartago). Un solo dominio y hosting para el centro comercial y sus negocios. El dueño de Ceci's también es dueño de Mundo Patitas y Delicias Vivi.
+Sitio de ISCR Tech para Centro Comercial Ceci's (Cartago). Un solo dominio y hosting para el centro comercial y sus negocios: Mundo Patitas, Delicias Vivi y Detalles Kreativos (librería y bazar, vitrina sin carrito). El dueño de Ceci's también es dueño de Mundo Patitas y Delicias Vivi.
 
 ## Estructura
 
 | Ruta | Qué es | Se edita en |
 | --- | --- | --- |
 | `/` (`index.html`, `css/`, `js/`) | Inicio de Ceci's: negocios, cliente frecuente, eventos, salón, cómo llegar | `js/datos.js` |
-| `/mundo-patitas/`, `/delicias-vivi/` | Página completa de cada negocio (**GENERADA**) | `fuente/negocios/<id>/negocio.js` + `assets/` |
+| `/mundo-patitas/`, `/delicias-vivi/`, `/detalles-kreativos/` | Página completa de cada negocio (**GENERADA**) | `fuente/negocios/<id>/negocio.js` + `assets/` |
 | `fuente/plantilla/` | Plantilla común (la misma de La Central) | Solo para cambios que aplican a todos los negocios |
 | `contrato/` | Contrato anual del paquete | `contrato/datos.js` (datos privados en `datos.local.js`) |
 
 ## Reglas
 
-- **Nunca editar a mano `mundo-patitas/` ni `delicias-vivi/`.** Se editan `fuente/…` y se corre `node construir.mjs` (o `node construir.mjs mundo-patitas` para uno solo). Las carpetas generadas sí se suben a Git.
+- **Nunca editar a mano las carpetas generadas de los negocios** (`mundo-patitas/`, `delicias-vivi/`, `detalles-kreativos/`). Se editan `fuente/…` y se corre `node construir.mjs` (o `node construir.mjs mundo-patitas` para uno solo). Las carpetas generadas sí se suben a Git.
 - **Sellos separados por negocio.** Cada negocio tiene sus propias tarjetas y su propio personal. Un usuario de la caja solo puede ver y sellar las tarjetas de su negocio.
 - **Repo público:** no subir cédulas, cuentas, llaves ni `firebaseConfig` privado de servicio. (El `firebaseConfig` web es público por diseño; la seguridad está en las reglas.)
 - **Precios y textos solo de fuentes del cliente** (fotos de sus listas o de la pizarra). No inventar. Lo que falte se marca `PENDIENTE`.
 - **Tipografías:** solo fuentes libres (Google Fonts / Fontsource, licencia OFL). Nunca fuentes de marcas registradas.
 - Textos en español de Costa Rica (voseo: "pedí", "armá").
-- WhatsApp: Ceci's, Delicias Vivi y Salón → 8847-2461 · Mundo Patitas → 8880-7387.
+- WhatsApp: Ceci's, Delicias Vivi y Salón → 8847-2461 · Mundo Patitas → 8880-7387 · Detalles Kreativos → 8497-3177.
+- Las reglas de sellos del inicio (`LEALTAD` en `js/datos.js`) deben coincidir con las de cada `negocio.js`.
+- **Negocio nuevo:** copiar una carpeta de `fuente/negocios/`, agregarlo en `js/datos.js` (con `tarjetaClase`/`tarjetaIcono` y su CSS `.tl.<clase>`), agregarlo a `pruebas/reglas.test.mjs`, `node construir.mjs`, pruebas en verde, publicar `firestore.rules` y crear su usuario `staff`. Es una ampliación del contrato (se cotiza aparte).
 
 ## Flujo de trabajo
 

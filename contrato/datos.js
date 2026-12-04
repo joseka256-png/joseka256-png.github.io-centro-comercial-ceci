@@ -43,7 +43,7 @@ export const CONTRATO = {
   diasGraciaPago: 10,
 
   panelDueno: true,         // incluye panel del dueño (ve los sellos de todos sus negocios)
-  publicidadIncluida: 2,    // espacios publicitarios incluidos en el inicio
+  publicidadIncluida: 1,    // espacios publicitarios incluidos en el inicio
 
   lugarFirma: "Cartago",
   fechaFirma: ""

@@ -15,7 +15,7 @@ $("#hamb").innerHTML = ico("menu");
 $("#hamb").onclick = () => $("#menu").classList.toggle("abierto");
 document.querySelectorAll("#menu a").forEach(a => a.onclick = () => $("#menu").classList.remove("abierto"));
 
-const palabras = ["Mundo Patitas", "Delicias Vivi", "Salón de Eventos Ceci", "Tarjeta de cliente frecuente", "Plazoleta de comidas", "Cartago"];
+const palabras = ["Mundo Patitas", "Delicias Vivi", "Detalles Kreativos", "Salón de Eventos Ceci", "Tarjeta de cliente frecuente", "Plazoleta de comidas", "Cartago"];
 $("#cinta").innerHTML = [...palabras, ...palabras].map(p => `<span>${p}</span>`).join("");
 
 // ---------- grilla de negocios ----------
@@ -59,9 +59,8 @@ function seccionNegocio(n) {
 NEGOCIOS.forEach(seccionNegocio);
 
 // ---------- tarjetas de lealtad (vista previa) ----------
-const marca = { "mundo-patitas": ["patitas", "pata"], "delicias-vivi": ["vivi", "burger"] };
 $("#tarjetasLealtad").innerHTML = conTarjeta.map(n => {
-  const L = LEALTAD[n.id]; const [clase, icono] = marca[n.id] || ["patitas", "sello"];
+  const L = LEALTAD[n.id]; const clase = n.tarjetaClase || "patitas", icono = n.tarjetaIcono || "sello";
   const ejemplo = Math.min(3, L.meta);
   const sellos = Array.from({ length: L.meta }, (_, i) => `<i class="${i < ejemplo ? "on" : ""}">${i < ejemplo ? ico(icono) : ""}</i>`).join("");
   return `

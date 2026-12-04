@@ -40,7 +40,7 @@ export const NEGOCIOS = [
     descripcion: "Todo para perros y gatos: alimento de calidad, arena, snacks, juguetes y accesorios. Distribuidores de NutriSource.",
     destacados: ["Alimento NutriSource", "Felix y Keyf", "Arena para gato", "Creamy Treats", "Rascadores", "Higiene y cuidado"],
     verPagina: "Ver productos y pedir",
-    tarjeta: true
+    tarjeta: true, tarjetaClase: "patitas", tarjetaIcono: "pata"
   },
   {
     id: "delicias-vivi",
@@ -54,14 +54,21 @@ export const NEGOCIOS = [
     descripcion: "Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's.",
     destacados: ["Hamburguesas", "Empanadas", "Chalupas y burritos", "Salchipapas", "Nachos", "Papas supreme"],
     verPagina: "Ver menú y pedir",
-    tarjeta: true
+    tarjeta: true, tarjetaClase: "vivi", tarjetaIcono: "burger"
   },
   {
-    id: "espacio-1",
-    tipo: "publicidad",
-    nombre: "Próximamente",                   // PENDIENTE: nombre del negocio
-    categoria: "Espacio publicitario",
-    descripcion: "Un negocio más del centro comercial se suma muy pronto."
+    id: "detalles-kreativos",
+    nombre: "Detalles Kreativos",
+    categoria: "Librería y Bazar",
+    logo: "assets/img/logo-detalles-kreativos.webp",
+    foto: "assets/img/detalles-kreativos-local.webp",
+    color: "#B5197A", colorOsc: "#6E1F8F", colorSuave: "#FCE4F2",
+    telefono: "8497-3177",
+    whatsapp: "50684973177",
+    descripcion: "Venta de artículos de librería, bazar y esos pequeños detalles que marcan la diferencia.",
+    destacados: ["Útiles escolares", "Papelería", "Listas escolares", "Bazar", "Regalos", "Manualidades"],
+    verPagina: "Ver productos y consultar",
+    tarjeta: true, tarjetaClase: "kreativos", tarjetaIcono: "regalo"
   },
   {
     id: "espacio-2",
@@ -78,7 +85,8 @@ export const NEGOCIOS = [
 // =========================================================
 export const LEALTAD = {
   "mundo-patitas": { meta: 10, montoMinimo: 10000, premio: "Un snack o juguete de regalo" },
-  "delicias-vivi": { meta: 8,  montoMinimo: 5000,  premio: "Una hamburguesa gratis" }
+  "delicias-vivi": { meta: 8,  montoMinimo: 5000,  premio: "Una hamburguesa gratis" },
+  "detalles-kreativos": { meta: 10, montoMinimo: 5000, premio: "Un detalle de regalo" }
 };
 
 // =========================================================
