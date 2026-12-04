@@ -157,6 +157,39 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---------- Solicitudes de borrado (el negocio pide, soporte ejecuta) ----------
+    // El personal solo puede CREAR la solicitud y verla. El borrado real lo hace
+    // soporte con soporte/borrar.mjs (cuenta de servicio, no pasa por estas reglas).
+    match /solicitudes/{id} {
+      allow read: if esStaff();
+      allow create: if esStaff()
+        && request.resource.data.keys().hasOnly(['tipo','tel','nombre','motivo','staffUid','staffNombre','fecha','estado'])
+        && request.resource.data.tipo in ['todo','tarjeta']
+        && ( (request.resource.data.tipo == 'todo' && request.resource.data.tel == '')
+             || (request.resource.data.tipo == 'tarjeta' && request.resource.data.tel.matches('^[0-9]{8}$')) )
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() <= 60
+        && request.resource.data.motivo is string && request.resource.data.motivo.size() <= 300
+        && request.resource.data.staffUid == request.auth.uid
+        && request.resource.data.staffNombre is string
+        && request.resource.data.fecha == request.time
+        && request.resource.data.estado == 'pendiente';
+      allow update, delete: if false;
+    }
+
+    // ---------- Contador de pedidos por WhatsApp (solo lo lee soporte) ----------
+    // El sitio crea un registro sin datos personales cada vez que alguien toca
+    // "Enviar pedido por WhatsApp". Nadie lo puede leer ni cambiar desde la web.
+    match /pedidos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['total','productos','porKilo','conNota','retiroMin','fecha'])
+        && request.resource.data.total is int && request.resource.data.total >= 0 && request.resource.data.total <= 5000000
+        && request.resource.data.productos is int && request.resource.data.productos >= 1 && request.resource.data.productos <= 100
+        && request.resource.data.porKilo is bool
+        && request.resource.data.conNota is bool
+        && request.resource.data.retiroMin is int && request.resource.data.retiroMin >= 0 && request.resource.data.retiroMin <= 1440
+        && request.resource.data.fecha == request.time;
+      allow read, update, delete: if false;
+    }
+
     // Todo lo demás: cerrado
     match /{document=**} {
       allow read, write: if false;

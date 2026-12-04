@@ -4,7 +4,7 @@
 //  Los sellos SOLO los agrega el personal desde personal.html.
 // =========================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBatch }
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBatch, collection }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
@@ -85,6 +85,13 @@ try {
   msg($("cMsg"), "La tarjeta se está configurando. Pronto vas a poder registrarte.", "err");
   $("btnConsultar").disabled = true;
 }
+
+// ---------- contador de pedidos por WhatsApp (solo soporte, sin datos personales) ----------
+// Lo llama index.html cuando el cliente toca "Enviar pedido por WhatsApp".
+window.registrarPedidoWA = d => {
+  if (!db) return;
+  setDoc(doc(collection(db, "pedidos")), { ...d, fecha: serverTimestamp() }).catch(() => {});
+};
 
 // ---------- pintar tarjeta ----------
 function pintar(t) {

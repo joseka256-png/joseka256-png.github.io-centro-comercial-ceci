@@ -69,6 +69,14 @@
   .toast.show{transform:translateX(-50%) translateY(0)}
   .respaldo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--crema);border:1.5px solid var(--borde);border-radius:14px;padding:14px 16px;margin-bottom:16px}
   .respaldo.alerta{border-color:var(--naranja);background:#eaf4ee}
+  .borrado select,.borrado textarea{width:100%;padding:12px 14px;border:1.5px solid var(--borde);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff}
+  .borrado textarea{min-height:70px;resize:vertical}
+  .borrado .campo{margin-bottom:12px}
+  .sol{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--borde);font-size:.88rem}
+  .sol .est{font-weight:700;border-radius:50px;padding:2px 10px;font-size:.78rem;align-self:flex-start}
+  .sol .est.pendiente{background:#fff4d6;color:#8a5a00}
+  .sol .est.hecha{background:#e3f4e8;color:#1d6b35}
+  .sol .est.rechazada{background:#f6e1e1;color:#8a1f1f}
   .pass-wrap{position:relative}
   .pass-wrap input{padding-right:52px}
   .ojo{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gris);padding:8px;border-radius:10px;display:grid;place-items:center}
@@ -219,6 +227,24 @@
           </table>
         </div>
       </div>
+
+      <div class="card borrado">
+        <h2 style="margin-bottom:4px">Borrar registros de clientes</h2>
+        <p style="color:var(--gris);font-size:.88rem;margin-bottom:14px">Por seguridad el borrado lo hace <b>soporte (ISCR Tech)</b>. Enviá la solicitud aquí: queda registrada y le avisamos por WhatsApp. Antes de borrar, soporte guarda un respaldo.</p>
+        <div class="campo"><label for="sTipo">¿Qué se borra?</label>
+          <select id="sTipo">
+            <option value="tarjeta">Un cliente (su tarjeta y su historial)</option>
+            <option value="todo">TODAS las tarjetas: empezar en limpio</option>
+          </select>
+        </div>
+        <div class="campo" id="sTelBox"><label for="sTel">Teléfono del cliente</label><input id="sTel" inputmode="numeric" placeholder="8888-8888" autocomplete="off"></div>
+        <div class="campo"><label for="sMotivo">Motivo (opcional)</label><textarea id="sMotivo" maxlength="300" placeholder="Ej: el cliente pidió que borremos sus datos"></textarea></div>
+        <button class="btn dark" id="btnSolicitud">Enviar solicitud a soporte</button>
+        <div class="msg" id="sMsg"></div>
+        <div id="sAviso" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+        <small id="sAvisoNota" style="color:var(--gris);display:block;margin-top:6px">La solicitud queda guardada aunque no se envíe el WhatsApp: soporte la ve en el sistema.</small>
+        <div id="sLista" style="margin-top:12px"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -318,7 +344,7 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
   $("pCaja").classList.toggle("hidden", t.dataset.v !== "caja");
   $("pReporte").classList.toggle("hidden", t.dataset.v !== "reporte");
-  if (t.dataset.v === "reporte") { cargarReporte(); pintarRespaldo(); }
+  if (t.dataset.v === "reporte") { cargarReporte(); pintarRespaldo(); cargarSolicitudes(); }
 });
 
 // ---------- buscar cliente ----------
@@ -545,6 +571,57 @@ $("btnRespaldo").onclick = async () => {
     pintarRespaldo();
   } catch (e) { msg($("respaldoMsg"), "No se pudo generar el respaldo. Intentá de nuevo."); }
   $("btnRespaldo").disabled = false;
+};
+
+// ---------- solicitudes de borrado (las ejecuta soporte) ----------
+const SOPORTE_WA = "{{config.soporteWhatsapp}}";
+const ESTADOS = { pendiente: "Pendiente", hecha: "Borrado hecho", rechazada: "No se hizo" };
+$("sTipo").onchange = () => $("sTelBox").classList.toggle("hidden", $("sTipo").value === "todo");
+async function cargarSolicitudes() {
+  try {
+    const qs = await getDocs(query(collection(db, "solicitudes"), orderBy("fecha", "desc"), limit(10)));
+    $("sLista").innerHTML = qs.docs.map(d => { const s = d.data();
+      const que = s.tipo === "todo" ? "Todas las tarjetas" : `${s.nombre ? esc(s.nombre) + " · " : ""}${telBonito(s.tel)}`;
+      return `<div class="sol"><div><b>${que}</b><br><small style="color:var(--gris)">${fFecha(s.fecha)} · ${esc(s.staffNombre)}${s.nota ? " · " + esc(s.nota) : ""}</small></div><span class="est ${esc(s.estado)}">${ESTADOS[s.estado] || esc(s.estado)}</span></div>`;
+    }).join("");
+  } catch (e) { $("sLista").innerHTML = ""; }
+}
+// Aviso a soporte: en el celular abre la app; en la compu, la app de escritorio, WhatsApp Web o copiar
+const esCel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function avisoSoporte(texto) {
+  const t = encodeURIComponent(texto);
+  $("sAviso").innerHTML = (esCel
+    ? `<a class="btn" href="https://wa.me/${SOPORTE_WA}?text=${t}" target="_blank" rel="noopener">Abrir WhatsApp</a>`
+    : `<a class="btn" href="whatsapp://send?phone=${SOPORTE_WA}&text=${t}">App de WhatsApp</a>
+       <a class="btn ghost" href="https://web.whatsapp.com/send?phone=${SOPORTE_WA}&text=${t}" target="_blank" rel="noopener">WhatsApp Web</a>`)
+    + `<button class="btn ghost" id="btnCopiarAviso" type="button">Copiar mensaje</button>`;
+  $("sAviso").classList.remove("hidden");
+  $("btnCopiarAviso").onclick = async () => {
+    try { await navigator.clipboard.writeText(texto); toast("Mensaje copiado: pegalo en WhatsApp a soporte (8690-1930)"); }
+    catch (e) { toast("No se pudo copiar. Soporte igual ve la solicitud en el sistema."); }
+  };
+}
+$("btnSolicitud").onclick = async () => {
+  const tipo = $("sTipo").value, motivo = $("sMotivo").value.trim().slice(0, 300);
+  let tel = "", nombre = "";
+  if (tipo === "tarjeta") {
+    tel = soloDigitos($("sTel").value);
+    if (tel.length !== 8) return msg($("sMsg"), "Escribí el teléfono del cliente (8 dígitos).");
+    try { const t = await getDoc(doc(db, "tarjetas", tel)); if (!t.exists()) return msg($("sMsg"), "No hay ninguna tarjeta con ese teléfono."); nombre = String(t.data().nombre || "").slice(0, 60); }
+    catch (e) { return msg($("sMsg"), "No se pudo revisar el teléfono. Revisá la conexión."); }
+  }
+  const que = tipo === "todo" ? "TODAS las tarjetas de clientes frecuentes (empezar en limpio)" : `la tarjeta de ${nombre} (${telBonito(tel)})`;
+  if (!await confirmar("Solicitar borrado", `¿Pedirle a soporte que borre ${que}? Esto no se puede deshacer desde el panel.`)) return;
+  $("btnSolicitud").disabled = true; msg($("sMsg"), "Enviando…", "ok");
+  const ref = doc(collection(db, "solicitudes"));
+  try {
+    await setDoc(ref, { tipo, tel, nombre, motivo, staffUid: staff.uid, staffNombre: staff.nombre, fecha: serverTimestamp(), estado: "pendiente" });
+  } catch (e) { $("btnSolicitud").disabled = false; return msg($("sMsg"), "No se pudo registrar la solicitud. Intentá de nuevo."); }
+  const texto = `Hola ISCR Tech, solicitud de borrado en el panel de {{nombreCorto}}:\n• ${que}\n• Pedido por: ${staff.nombre}${motivo ? "\n• Motivo: " + motivo : ""}\n• Código: ${ref.id}`;
+  avisoSoporte(texto);
+  msg($("sMsg"), "Solicitud registrada. Avisale a soporte con uno de los botones de abajo.", "ok");
+  $("sTel").value = ""; $("sMotivo").value = ""; $("btnSolicitud").disabled = false;
+  cargarSolicitudes();
 };
 
 $("btnCSV").onclick = () => {

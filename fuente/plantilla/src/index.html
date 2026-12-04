@@ -38,6 +38,7 @@
   header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
   .nav img{height:58px;width:auto}
+  .nav img.logo-cosecha{height:62px}
   .nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
   .nav ul a:hover{color:var(--primario)}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--primario);color:#fff;padding:12px 24px;border-radius:50px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-family:inherit;font-size:1rem}
@@ -215,6 +216,7 @@
 
   footer{padding:60px 0 30px;text-align:center}
   footer img{height:90px;width:auto;margin:0 auto 14px}
+  footer img.logo-cosecha-pie{height:auto;width:min(420px,80%)}
   footer small{color:var(--gris)}
   footer .tels a{font-weight:600;color:var(--primario)}
 
@@ -350,7 +352,7 @@
 <!--/@volver-->
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v={{version}}" alt="{{nombre}}"></a>
+    <a href="#inicio"><img class="logo-cosecha" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A."></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">{{menu.nav}}</a></li>
@@ -376,7 +378,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo.png?v={{version}}" alt="{{nombre}} – {{lema}}">
+      <img class="hero-logo" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A. – {{lema}}">
       <span class="tag">{{hero.etiqueta}}</span>
       <h1><span class="script">{{hero.tituloScript}}</span> {{hero.titulo}}</h1>
       <p>{{hero.texto}}</p>
@@ -576,7 +578,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v={{version}}" alt="{{nombre}}">
+    <img class="logo-cosecha-pie" src="logo-cosecha.png?v={{version}}" alt="La Central · Cosecha Porcina S.A.">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> {{nombre}} · {{lema}}<!--@personal--> · <a href="personal.html" style="text-decoration:underline">Acceso personal</a><!--/@personal--></small>
   </div>
@@ -838,6 +840,9 @@ $c("btnEnviar").onclick = e => {
     $c("pMsg").className = "msg err"; $c("pMsg").textContent = r.error; return;
   }
   try { localStorage.setItem(NEGOCIO.id + "_nombre", $c("pNombre").value.trim()); } catch (err) {}
+  // contador para soporte (sin nombre ni teléfono)
+  try { window.registrarPedidoWA?.({ total: Math.round(totalCar()), productos: carrito.length, porKilo: hayKg(),
+    conNota: !!$c("pNota").value.trim(), retiroMin: Math.max(0, Math.min(1440, Math.round((r.fecha - Date.now()) / 60000))) }); } catch (err) {}
   setTimeout(() => {
     carrito = []; guardarCar(); $c("pNota").value = ""; retiroSel = null; $c("pHora").value = ""; $c("pHora").style.display = "none"; pintarCarrito(); cerrarCar();
     avisar("¡Listo! Enviá el mensaje en WhatsApp y pasá a la hora indicada.");

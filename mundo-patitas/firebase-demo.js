@@ -3,7 +3,7 @@
 //  Imita las funciones de Firebase que usa tarjeta.js, pero guarda
 //  todo en localStorage de este navegador. NO es para producción.
 // =========================================================
-import { NEGOCIO } from "./negocio.js?v=mwp7zkhx";
+import { NEGOCIO } from "./negocio.js?v=mx8i27mq";
 
 const PREFIJO = "demo_" + NEGOCIO.id + ":";
 const oyentes = new Map();

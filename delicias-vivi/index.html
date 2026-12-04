@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delicias Vivi | Comidas rápidas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Empanadas, hamburguesas, bocadillos y antojitos desde 2016. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mwp7zkgo">
+<link rel="icon" href="favicon.png?v=mx8i27ki">
 <meta property="og:title" content="Delicias Vivi · Comidas rápidas desde 2016">
 <meta property="og:description" content="Empanadas, hamburguesas, bocadillos y antojitos en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -38,6 +38,7 @@
   header{position:sticky;top:0;z-index:50;background:rgba(247,245,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
   .nav img{height:58px;width:auto}
+  .nav img.logo-cosecha{height:62px}
   .nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
   .nav ul a:hover{color:var(--primario)}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--primario);color:#fff;padding:12px 24px;border-radius:50px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-family:inherit;font-size:1rem}
@@ -215,6 +216,7 @@
 
   footer{padding:60px 0 30px;text-align:center}
   footer img{height:90px;width:auto;margin:0 auto 14px}
+  footer img.logo-cosecha-pie{height:auto;width:min(420px,80%)}
   footer small{color:var(--gris)}
   footer .tels a{font-weight:600;color:var(--primario)}
 
@@ -350,7 +352,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mwp7zkgo" alt="Delicias Vivi"></a>
+    <a href="#inicio"><img class="logo-cosecha" src="logo-cosecha.png?v=mx8i27ki" alt="La Central · Cosecha Porcina S.A."></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Menú</a></li>
@@ -375,7 +377,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo.png?v=mwp7zkgo" alt="Delicias Vivi – Comidas rápidas desde 2016">
+      <img class="hero-logo" src="logo-cosecha.png?v=mx8i27ki" alt="La Central · Cosecha Porcina S.A. – Comidas rápidas desde 2016">
       <span class="tag">Desde 2016 · Centro Comercial Ceci's</span>
       <h1><span class="script">Antojos</span> hechos al momento.</h1>
       <p>Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's. Armá tu pedido y pasalo a recoger.</p>
@@ -455,7 +457,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mwp7zkgo" alt="Delicias Vivi"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mx8i27ki" alt="Delicias Vivi"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -557,7 +559,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mwp7zkgo" alt="Delicias Vivi">
+    <img class="logo-cosecha-pie" src="logo-cosecha.png?v=mx8i27ki" alt="La Central · Cosecha Porcina S.A.">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Delicias Vivi · Comidas rápidas desde 2016</small>
   </div>
@@ -590,8 +592,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mwp7zkgo";
-import { icono } from "./iconos.js?v=mwp7zkgo";
+import * as N from "./negocio.js?v=mx8i27ki";
+import { icono } from "./iconos.js?v=mx8i27ki";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -819,6 +821,9 @@ $c("btnEnviar").onclick = e => {
     $c("pMsg").className = "msg err"; $c("pMsg").textContent = r.error; return;
   }
   try { localStorage.setItem(NEGOCIO.id + "_nombre", $c("pNombre").value.trim()); } catch (err) {}
+  // contador para soporte (sin nombre ni teléfono)
+  try { window.registrarPedidoWA?.({ total: Math.round(totalCar()), productos: carrito.length, porKilo: hayKg(),
+    conNota: !!$c("pNota").value.trim(), retiroMin: Math.max(0, Math.min(1440, Math.round((r.fecha - Date.now()) / 60000))) }); } catch (err) {}
   setTimeout(() => {
     carrito = []; guardarCar(); $c("pNota").value = ""; retiroSel = null; $c("pHora").value = ""; $c("pHora").style.display = "none"; pintarCarrito(); cerrarCar();
     avisar("¡Listo! Enviá el mensaje en WhatsApp y pasá a la hora indicada.");
@@ -886,6 +891,6 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mwp7zkgo"></script>
+<script type="module" src="tarjeta.js?v=mx8i27ki"></script>
 </body>
 </html>
