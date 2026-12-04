@@ -3,13 +3,13 @@
 //  El cliente se registra o consulta con su teléfono.
 //  Los sellos SOLO los agrega el personal desde personal.html.
 // =========================================================
-import { initializeApp } from "./firebase-demo.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBatch, collection }
-  from "./firebase-demo.js";
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
-  from "./firebase-demo.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v=mx8ie888";
-import { NEGOCIO } from "./negocio.js?v=mx8ie888";
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v=mx942osw";
+import { NEGOCIO } from "./negocio.js?v=mx942osw";
 const ICONO_SELLO = `<svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M4 15h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4ZM5 11a7 7 0 0 1 14 0" /> <path d="M3 15l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2" /></svg>` || "✓";   // ícono del sello lleno (NEGOCIO.tarjeta.icono)
 
 const $ = id => document.getElementById(id);

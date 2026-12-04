@@ -76,6 +76,7 @@ export const CONFIG = {
   whatsapp: "50688472461",
   telefonos: ["8847-2461"],
   correo: "",
+  soporteWhatsapp: "50686901930",   // soporte técnico ISCR Tech (panel del personal)
   tiempoPrep: "15–25 min",
   retiroOpciones: [20, 30, 45],
   retiroMinimo: 20,
@@ -149,8 +150,15 @@ export const LEALTAD = {
 };
 
 export const FIREBASE = {
-  demo: true,                // true = demostración en el navegador · false = Firebase real
+  demo: false,               // true = demostración en el navegador · false = Firebase real
   prefijo: "negocios",       // un solo proyecto para todo Ceci's: negocios/<id>/tarjetas…
-  config: { apiKey: "DEMO", authDomain: "", projectId: "demo-cecis", storageBucket: "", messagingSenderId: "", appId: "" },
-  hostingSite: ""
+  config: {
+    apiKey: "AIzaSyDxFvgr6sk_e9HBMLP3nb0Kuts4NcvMWAM",
+    authDomain: "cecis-cartago.firebaseapp.com",
+    projectId: "cecis-cartago",
+    storageBucket: "cecis-cartago.firebasestorage.app",
+    messagingSenderId: "942252086256",
+    appId: "1:942252086256:web:f29579864b014698de4335"
+  },
+  hostingSite: "cecis-cartago"
 };
