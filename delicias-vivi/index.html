@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delicias Vivi | Comidas rápidas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Empanadas, hamburguesas, bocadillos y antojitos desde 2016. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mx9m338p">
+<link rel="icon" href="favicon.png?v=mx9m631h">
 <meta property="og:title" content="Delicias Vivi · Comidas rápidas desde 2016">
 <meta property="og:description" content="Empanadas, hamburguesas, bocadillos y antojitos en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -368,7 +368,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mx9m338p" alt="Delicias Vivi"></a>
+    <a href="#inicio"><img src="logo.png?v=mx9m631h" alt="Delicias Vivi"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Menú</a></li>
@@ -393,7 +393,7 @@
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <img class="hero-logo" src="logo.png?v=mx9m338p" alt="Delicias Vivi – Comidas rápidas desde 2016">
+      <img class="hero-logo" src="logo.png?v=mx9m631h" alt="Delicias Vivi – Comidas rápidas desde 2016">
       <span class="tag">Desde 2016 · Centro Comercial Ceci's</span>
       <h1><span class="script">Antojos</span> hechos al momento.</h1>
       <p>Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's. Armá tu pedido y pasalo a recoger.</p>
@@ -473,7 +473,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mx9m338p" alt="Delicias Vivi"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mx9m631h" alt="Delicias Vivi"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -563,7 +563,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mx9m338p" alt="Delicias Vivi">
+    <img src="logo.png?v=mx9m631h" alt="Delicias Vivi">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Delicias Vivi · Comidas rápidas desde 2016 · <a href="personal.html" style="text-decoration:underline">Acceso personal</a></small>
   </div>
@@ -596,8 +596,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mx9m338p";
-import { icono } from "./iconos.js?v=mx9m338p";
+import * as N from "./negocio.js?v=mx9m631h";
+import { icono } from "./iconos.js?v=mx9m631h";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -695,6 +695,14 @@ document.getElementById("buscarForm").addEventListener("submit", e => {
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ catActual = t.dataset.cat; $b.value = ""; ultimaBusqueda = ""; $bi.textContent = ""; pintarCategoria(catActual); });
 pintarCategoria(catActual);
 
+// Negocio sin carrito (vitrina con precios "Consultá"): los botones de pedido abren WhatsApp
+if (CONFIG.sinCarrito) {
+  document.querySelectorAll("[data-armar]").forEach(a=>{
+    a.removeAttribute("data-armar"); a.href = waLink(`Hola ${NEGOCIO.nombre}, les escribo desde la página web.`);
+    a.target = "_blank"; a.rel = "noopener"; a.innerHTML = `${icono("message-circle")} ${CONFIG.textoBotonWA || "Escribinos por WhatsApp"}`;
+  });
+  const fab = document.getElementById("carFab"); if (fab) fab.style.display = "none";
+}
 // Botones "Armar pedido": llevan al menú (no abren un chat vacío).
 document.querySelectorAll("[data-armar]").forEach(a=>a.onclick=e=>{
   e.preventDefault();
@@ -895,6 +903,6 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mx9m338p"></script>
+<script type="module" src="tarjeta.js?v=mx9m631h"></script>
 </body>
 </html>

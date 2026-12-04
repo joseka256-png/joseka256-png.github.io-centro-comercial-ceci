@@ -31,9 +31,9 @@ service cloud.firestore {
     }
 
     // Vienen de LEALTAD en negocio.js
-    function META() { return {'delicias-vivi': 8, 'mundo-patitas': 10}.get(neg, 0); }
-    function QR_MIN() { return {'delicias-vivi': 3, 'mundo-patitas': 3}.get(neg, 0); }        // minutos que dura un QR
-    function ESPERA_MIN() { return {'delicias-vivi': 120, 'mundo-patitas': 120}.get(neg, 0); } // minutos mínimos entre sellos por QR en la misma tarjeta
+    function META() { return {'delicias-vivi': 8, 'detalles-kreativos': 10, 'mundo-patitas': 10}.get(neg, 0); }
+    function QR_MIN() { return {'delicias-vivi': 3, 'detalles-kreativos': 3, 'mundo-patitas': 3}.get(neg, 0); }        // minutos que dura un QR
+    function ESPERA_MIN() { return {'delicias-vivi': 120, 'detalles-kreativos': 120, 'mundo-patitas': 120}.get(neg, 0); } // minutos mínimos entre sellos por QR en la misma tarjeta
 
     function codigo(c) { return get(/databases/$(database)/documents/negocios/$(neg)/codigos/$(c)); }
     function codigoDespues(c) { return getAfter(/databases/$(database)/documents/negocios/$(neg)/codigos/$(c)); }

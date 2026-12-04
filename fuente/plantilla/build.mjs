@@ -47,7 +47,7 @@ const anios = NEGOCIO.fundado ? new Date().getFullYear() - NEGOCIO.fundado : "";
 const vars = {
   ...NEGOCIO,
   version: Date.now().toString(36),   // evita que el navegador use negocio.js viejo tras un cambio
-  config: { correo: "", notaPedido: "Nota para la cocina", notaPedidoEj: "Ej: sin cebolla, salsa aparte…", ...CONFIG },
+  config: { correo: "", notaPedido: "Nota para la cocina", notaPedidoEj: "Ej: sin cebolla, salsa aparte…", textoPedidos: "Armá tu pedido en el menú, elegí a qué hora pasás y envialo por WhatsApp. O llamanos. Lo tenemos listo a la hora que indiqués.", ...CONFIG },
   // Varios negocios en un mismo proyecto Firebase (FIREBASE.prefijo = "negocios")
   raizJs: FIREBASE?.prefijo ? `"${FIREBASE.prefijo}", "${NEGOCIO.id}"` : "",
   reglasAbre: FIREBASE?.prefijo ? `    // ---------- Personal (todos los negocios) ----------

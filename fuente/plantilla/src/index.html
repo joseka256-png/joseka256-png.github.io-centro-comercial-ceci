@@ -554,7 +554,7 @@
       <div class="card">
         <div class="ic">[[ico:phone]]</div>
         <h3>Pedidos</h3>
-        <p>Armá tu pedido en el menú, elegí a qué hora pasás y envialo por WhatsApp. O llamanos. Lo tenemos listo a la hora que indiqués.</p>
+        <p>{{config.textoPedidos}}</p>
         <div id="telefonos"></div>
         <a class="btn nar" href="#menu" data-armar>[[ico:shopping-cart]] Armar mi pedido</a>
       </div>
@@ -712,6 +712,14 @@ document.getElementById("buscarForm").addEventListener("submit", e => {
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ catActual = t.dataset.cat; $b.value = ""; ultimaBusqueda = ""; $bi.textContent = ""; pintarCategoria(catActual); });
 pintarCategoria(catActual);
 
+// Negocio sin carrito (vitrina con precios "Consultá"): los botones de pedido abren WhatsApp
+if (CONFIG.sinCarrito) {
+  document.querySelectorAll("[data-armar]").forEach(a=>{
+    a.removeAttribute("data-armar"); a.href = waLink(`Hola ${NEGOCIO.nombre}, les escribo desde la página web.`);
+    a.target = "_blank"; a.rel = "noopener"; a.innerHTML = `${icono("message-circle")} ${CONFIG.textoBotonWA || "Escribinos por WhatsApp"}`;
+  });
+  const fab = document.getElementById("carFab"); if (fab) fab.style.display = "none";
+}
 // Botones "Armar pedido": llevan al menú (no abren un chat vacío).
 document.querySelectorAll("[data-armar]").forEach(a=>a.onclick=e=>{
   e.preventDefault();

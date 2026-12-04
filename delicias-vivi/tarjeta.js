@@ -8,8 +8,8 @@ import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp, writeBa
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
-import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v=mx9m338p";
-import { NEGOCIO } from "./negocio.js?v=mx9m338p";
+import { firebaseConfig, LEALTAD, APP_CHECK_SITE_KEY, RAIZ, NEGOCIO_ID } from "./firebase-config.js?v=mx9m631h";
+import { NEGOCIO } from "./negocio.js?v=mx9m631h";
 const ICONO_SELLO = `<svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M4 15h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4ZM5 11a7 7 0 0 1 14 0" /> <path d="M3 15l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2" /></svg>` || "✓";   // ícono del sello lleno (NEGOCIO.tarjeta.icono)
 
 const $ = id => document.getElementById(id);
