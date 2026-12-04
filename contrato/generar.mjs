@@ -28,6 +28,7 @@ const orden = NEGOCIOS.map(n => n.id);
 PAGINAS.sort((a, b) => orden.indexOf(a.NEGOCIO.id) - orden.indexOf(b.NEGOCIO.id));
 const conTarjeta = PAGINAS.filter(x => x.MODULOS?.tarjeta);
 const nombres = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " y " + arr.at(-1) : arr[0] || "";
+const espacios = n => `${n} espacio${n === 1 ? "" : "s"} publicitario${n === 1 ? "" : "s"}`;
 const NEGOCIO = { id: "centro-comercial-ceci", nombre: CENTRO.nombre, colores: { primario: "#E4672B", primarioOsc: "#B44A16", acento: "#1FA6AC" } };
 
 // ---------- utilidades ----------
@@ -63,7 +64,7 @@ const incluye = [
   conTarjeta.length && ["award", "Tarjetas de cliente frecuente", `Una tarjeta digital de sellos para cada negocio (${esc(nombres(conTarjeta.map(x => x.NEGOCIO.nombre)))}), con código QR de un solo uso. Los sellos y clientes de cada negocio se administran por separado, con su propio panel del personal e historial protegido.`],
   C.panelDueno && conTarjeta.length > 1 && ["users", "Panel del dueño", "Vista para el dueño con los clientes, sellos y canjes de todos sus negocios en un solo lugar."],
   SALON && ["gift", esc(SALON.nombre), "Sección con fotos, lo que incluye el salón y botón para cotizar eventos por WhatsApp."],
-  C.publicidadIncluida && ["star", "Espacios publicitarios", `${C.publicidadIncluida} espacios en la página principal para otros negocios del centro comercial (logo, descripción y WhatsApp).`],
+  C.publicidadIncluida && ["star", "Espacios publicitarios", `${espacios(C.publicidadIncluida)} en la página principal para otros negocios del centro comercial (logo, descripción y WhatsApp).`],
   ["credit-card", "Un dominio y hosting para todo", "Un solo dominio (.com o .cr) para el centro comercial y sus negocios (ej. dominio.com/mundo-patitas), hospedaje en servidores de Google (Firebase) y certificado de seguridad (https) siempre activo."]
 ].filter(Boolean);
 
@@ -94,12 +95,12 @@ const clausula = (titulo, cuerpo) => cl.push({ titulo, cuerpo });
 clausula("Objeto", `<p>EL PROVEEDOR pone a disposición de EL CLIENTE, en modalidad de <b>alquiler mensual</b>, un sitio web para <b>${esc(CENTRO.nombre)}</b> y sus negocios <b>${esc(nombres(PAGINAS.map(x => x.NEGOCIO.nombre)))}</b>, todo bajo un mismo dominio, junto con su hospedaje, mantenimiento y soporte técnico, según se detalla en este contrato. No se trata de una venta del sitio: EL CLIENTE paga por el uso del servicio mientras el contrato esté vigente.</p>`);
 clausula("Servicio incluido", `<div class="incluye">${incluye.map(([i, t, d]) => `<div class="item"><span class="ic">${icono(i)}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`);
 clausula("Soporte mensual", `<p>Durante la vigencia del contrato, EL PROVEEDOR brindará cada mes:</p><ul class="check">${soporte.map(([t, d]) => `<li><b>${t}.</b> ${d}</li>`).join("")}</ul><p class="nota">Los cambios no usados en un mes no se acumulan para el siguiente.</p>`);
-clausula("Negocios incluidos y cambios en el paquete", `<p>El paquete incluye las páginas de <b>${esc(nombres(PAGINAS.map(x => x.NEGOCIO.nombre)))}</b>${C.publicidadIncluida ? ` y ${C.publicidadIncluida} espacios publicitarios` : ""}. Agregar un negocio con página propia se cotiza aparte y se agrega a este contrato por escrito. Cambiar el negocio de un espacio publicitario cuenta como un cambio del mes. Si alguno de los negocios cierra o deja el centro comercial, su página y los datos de sus clientes se retiran del sitio y se entregan a EL CLIENTE; la mensualidad solo se ajusta si las partes lo acuerdan por escrito.</p>`);
+clausula("Negocios incluidos y cambios en el paquete", `<p>El paquete incluye las páginas de <b>${esc(nombres(PAGINAS.map(x => x.NEGOCIO.nombre)))}</b>${C.publicidadIncluida ? ` y ${espacios(C.publicidadIncluida)}` : ""}. Agregar un negocio con página propia se cotiza aparte y se agrega a este contrato por escrito. Cambiar el negocio de un espacio publicitario cuenta como un cambio del mes. Si alguno de los negocios cierra o deja el centro comercial, su página y los datos de sus clientes se retiran del sitio y se entregan a EL CLIENTE; la mensualidad solo se ajusta si las partes lo acuerdan por escrito.</p>`);
 clausula("Lo que no incluye", `<ul class="cruz">${noIncluye.map(t => `<li>${t}</li>`).join("")}</ul>`);
 clausula("Plazo y renovación", `<p>Este contrato tiene una duración de <b>doce (12) meses</b>, del <b>${linea(fecha(C.inicio), 150)}</b> al <b>${linea(fecha(fin), 150)}</b>. Se renovará automáticamente por periodos iguales, salvo que alguna de las partes avise por escrito que no desea renovarlo con al menos <b>${C.diasAvisoRenovacion} días naturales</b> de anticipación al vencimiento. Al renovarse, EL PROVEEDOR podrá ajustar la mensualidad avisando con ${C.diasAvisoRenovacion} días de anticipación.</p>`);
 clausula("Precio y forma de pago", `
   <div class="precios">
-    ${C.arranque === 0 ? "" : `<div><small>Cobro único de arranque</small><b>${monto(C.arranque)}</b><span>al firmar el contrato</span></div>`}
+    ${C.arranque === 0 ? "" : `<div><small>Cobro único de arranque</small><b>${monto(C.arranque)}</b><span>${esc(C.arranqueNota || "al firmar el contrato")}</span></div>`}
     <div class="dest"><small>Mensualidad</small><b>${monto(C.mensualidad)}</b><span>12 pagos mensuales</span></div>
     <div><small>Total del primer año</small><b>${total === "" ? monto("") : colones(total)}</b><span>${C.arranque === 0 ? "12 mensualidades" : "arranque + 12 mensualidades"}</span></div>
   </div>
@@ -260,7 +261,7 @@ ${cl.map((c, i) => `<section class="cl"><h2><span class="n">${i + 1}</span>${esc
   <table class="cal">
     <thead><tr><th>N.°</th><th>Mes</th><th>Fecha límite</th><th>Monto</th><th>Pagado / comprobante</th></tr></thead>
     <tbody>
-      ${C.arranque === 0 ? "" : `<tr><td>—</td><td><b>Arranque</b></td><td>Al firmar</td><td>${monto(C.arranque, 70)}</td><td><span class="box"></span></td></tr>`}
+      ${C.arranque === 0 ? "" : `<tr><td>—</td><td><b>Arranque</b></td><td>${esc(C.arranqueNota || "Al firmar")}</td><td>${monto(C.arranque, 70)}</td><td><span class="box"></span></td></tr>`}
       ${pagos.map((p, i) => `<tr><td>${i + 1}</td><td>${p.mes || '<span class="blank" style="min-width:110px"></span>'}</td><td>${p.limite || '<span class="blank" style="min-width:120px"></span>'}</td><td>${monto(C.mensualidad, 70)}</td><td><span class="box"></span></td></tr>`).join("")}
     </tbody>
   </table>

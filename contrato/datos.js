@@ -33,9 +33,10 @@ export const CONTRATO = {
   telefono: "8847-2461",
   correo: "",
 
-  inicio: "",               // "2026-12-01" → calcula las 12 fechas de pago
-  diaPago: 5,
-  arranque: "",             // cobro único al firmar. "" = en blanco · 0 = no aplica
+  inicio: "2027-01-18",     // primera mensualidad (diciembre sin cobro de soporte, hosting ni dominio)
+  diaPago: 18,
+  arranque: 300000,         // instalación. "" = en blanco · 0 = no aplica
+  arranqueNota: "50 % el 30 de noviembre y 50 % el 15 de diciembre de 2026",
   mensualidad: 120000,      // paquete completo, en colones
   cambiosMes: 16,           // cambios incluidos por mes, para todo el sitio (no acumulables)
   horaExtra: "",
