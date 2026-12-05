@@ -16,11 +16,11 @@ flowchart LR
 | # | Qué | Quién | Estado |
 |---|---|---|---|
 | 1 | Elegir y comprar el dominio (ej. `centrocomercialcecis.com`) | José | ⏳ |
-| 2 | Deploy automático a Firebase Hosting (GitHub Actions, sin llaves) | Claude, con permiso de José | ⏳ |
+| 2 | Deploy automático a Firebase Hosting (GitHub Actions, sin llaves) — en línea en `cecis-cartago.web.app` | Claude | ✅ |
 | 3 | Conectar el dominio en Firebase Hosting (registros DNS en el proveedor) | Claude + José | ⏳ |
 | 4 | Borrar tarjetas de prueba (8888-7777 y las que se crearon en las pruebas) | Claude, con permiso de José | ⏳ |
 | 5 | Prueba final en el dominio: inicio, 3 páginas, 3 paneles, QR | José + Claude | ⏳ |
-| — | Proyecto Firebase, reglas, 3 usuarios del personal | ✅ listo | ✅ |
+| — | Proyecto Firebase, reglas, 3 usuarios del personal (incluye Detalles Kreativos) | ✅ listo | ✅ |
 
 ## 2. Datos que faltan del cliente (no bloquean: hoy salen como "Por confirmar")
 
