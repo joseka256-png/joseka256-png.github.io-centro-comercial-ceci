@@ -1,0 +1,37 @@
+# Publica el sitio en Firebase Hosting en cada push a main (sin llaves: Workload Identity).
+# Solo este repo puede usar la identidad github-deploy del proyecto cecis-cartago
+# (condición del proveedor: assertion.repository == este repo).
+# Las reglas de Firestore NO se publican aquí: se publican a mano después de que
+# "Pruebas de reglas" pase en verde.
+name: Deploy a Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Construir (valida cada negocio.js y arma las páginas)
+        run: node construir.mjs
+      - name: Autenticar con Google (sin llaves)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/942252086256/locations/global/workloadIdentityPools/github-actions/providers/github-actions
+          service_account: github-deploy@cecis-cartago.iam.gserviceaccount.com
+      - name: Publicar en Firebase Hosting
+        run: npx --yes firebase-tools@latest deploy --only hosting --project cecis-cartago --non-interactive
