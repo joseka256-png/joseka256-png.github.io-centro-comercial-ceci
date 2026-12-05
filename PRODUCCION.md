@@ -28,7 +28,11 @@ flowchart TD
 
 ## 3. Publicar
 - [x] Reglas publicadas desde la consola (4 dic 2026) y probadas en vivo.
-- [ ] Hosting: hoy en GitHub Pages. Para pasar a Firebase Hosting: `npx firebase-tools login` (iscrtech.apps) y `npx firebase-tools deploy` desde la raíz.
+- [x] Firebase Hosting activado (sitio `cecis-cartago.web.app`).
+- [x] Deploy automático: cada push a `main` publica con `.github/workflows/deploy.yml`, sin llaves.
+  - Cuenta de servicio `github-deploy@cecis-cartago.iam.gserviceaccount.com` (roles: Administrador de Firebase Hosting, Consumidor de Service Usage).
+  - Federación de identidades: grupo y proveedor `github-actions`, solo para el repo `joseka256-png/joseka256-png.github.io-centro-comercial-ceci`.
+  - ⚠️ Si se cambia el nombre del repo, hay que actualizar la condición del proveedor y el acceso de la cuenta de servicio.
 
 ## 4. Personal (Authentication + Firestore)
 Crear cada usuario en **Authentication → Agregar usuario**, copiar su **UID** y crear el documento `staff/<UID>`:
