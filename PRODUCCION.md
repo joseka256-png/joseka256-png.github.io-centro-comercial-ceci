@@ -37,6 +37,7 @@ Crear cada usuario en **Authentication → Agregar usuario**, copiar su **UID** 
 | --- | --- |
 | ✅ cecis.mundopatitas@gmail.com | `staff/WRbn9kflNYRak2k9eaQZPSUI3r62` `{ nombre: "Caja Mundo Patitas", negocio: "mundo-patitas" }` |
 | ✅ cecis.deliciasvivi@gmail.com | `staff/KXqZyvWFUte2E3276TwS7f5P3602` `{ nombre: "Caja Delicias Vivi", negocio: "delicias-vivi" }` |
+| ✅ detalleskreativoscartago@gmail.com | `staff/l9kwam5Ti6M4YJ3lZvWoAaArNLa2` `{ nombre: "Caja Detalles Kreativos", negocio: "detalles-kreativos" }` |
 | (dueño, más adelante) | `{ nombre: "Dueño", negocio: "*" }` — ve y administra los dos |
 
 Paneles: `/mundo-patitas/personal` y `/delicias-vivi/personal`.
