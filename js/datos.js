@@ -65,8 +65,8 @@ export const NEGOCIOS = [
     color: "#B5197A", colorOsc: "#6E1F8F", colorSuave: "#FCE4F2",
     telefono: "8497-3177",
     whatsapp: "50684973177",
-    descripcion: "Venta de artículos de librería, bazar y esos pequeños detalles que marcan la diferencia.",
-    destacados: ["Útiles escolares", "Papelería", "Listas escolares", "Bazar", "Regalos", "Manualidades"],
+    descripcion: "Amplio catálogo de librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería, joyería y esos detalles que marcan la diferencia para esa persona especial.",
+    destacados: ["Librería", "Pasamanería", "Bolsos y billeteras", "Relojes", "Maquillaje y perfumería", "Joyería"],
     verPagina: "Ver productos y consultar",
     tarjeta: true, tarjetaClase: "kreativos", tarjetaIcono: "regalo"
   },

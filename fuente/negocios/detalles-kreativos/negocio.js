@@ -32,9 +32,9 @@ export const NEGOCIO = {
 
   seo: {
     titulo: "Detalles Kreativos | Librería y Bazar en Centro Comercial Ceci's, Cartago",
-    descripcion: "Venta de artículos de librería, bazar y esos pequeños detalles que marcan la diferencia. Consultá por WhatsApp y sumá sellos con tu tarjeta de regalo.",
+    descripcion: "Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería en Centro Comercial Ceci's, Cartago. Consultá por WhatsApp y sumá sellos con tu tarjeta de regalo.",
     ogTitulo: "Detalles Kreativos · Librería y Bazar",
-    ogDescripcion: "Artículos de librería, bazar y esos pequeños detalles que marcan la diferencia, en Centro Comercial Ceci's.",
+    ogDescripcion: "Librería, bazar, pasamanería, bolsos, relojes, maquillaje, perfumería y joyería: esos detalles que marcan la diferencia.",
     ogImagen: "img/portada.jpg"
   },
 
@@ -44,27 +44,27 @@ export const NEGOCIO = {
     etiqueta: "Centro Comercial Ceci's · Cartago",
     tituloScript: "Esos pequeños detalles",
     titulo: "que marcan la diferencia.",
-    texto: "Venta de artículos de librería, bazar y regalos. Contanos qué buscás por WhatsApp y te lo tenemos listo.",
+    texto: "Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería. Contanos qué buscás por WhatsApp y te lo tenemos listo.",
     imagen: "img/portada.webp",
-    imagenAlt: "Logo de Detalles Kreativos, Librería y Bazar",
-    badges: [["pencil", "Librería"], ["gift", "Bazar y regalos"]]
+    imagenAlt: "Local de Detalles Kreativos, Librería y Bazar, en Centro Comercial Ceci's",
+    badges: [["pencil", "Librería"], ["shopping-bag", "Bolsos y bazar"], ["gem", "Joyería y regalos"]]
   },
 
   historia: {
     script: "Nosotros",
     titulo: "Librería, bazar y detalles con cariño.",
     parrafos: [
-      "En Detalles Kreativos encontrás artículos de librería para el estudio y la oficina, cosas de bazar para el día a día y esos pequeños detalles para regalar que marcan la diferencia.",
+      "Tenemos un amplio catálogo de productos en el área de librería, bazar y pasamanería; así como también tenemos artículos para hombre, mujer, gran variedad de bolsos, billeteras, relojes, maquillaje, perfumería, joyería y todos esos detalles que marcan la diferencia para esa persona especial.",
       "Te esperamos en el Centro Comercial Ceci's, 350 m norte de la Basílica de los Ángeles."
     ],
-    imagenes: [["img/local.webp", "Local de Detalles Kreativos en Ceci's"], ["img/portada.webp", "Logo de Detalles Kreativos"]],
-    stats: [["ico:pencil", "Librería"], ["ico:gift", "Bazar"], ["ico:award", "Tarjeta de regalo"]]
+    imagenes: [["img/local.webp", "Vitrinas con bolsos, joyería, perfumería y maquillaje en Detalles Kreativos"], ["img/pasamaneria.webp", "Pasamanería: cintas de todos los colores en Detalles Kreativos"]],
+    stats: [["ico:pencil", "Librería"], ["ico:scissors", "Pasamanería"], ["ico:shopping-bag", "Bazar"], ["ico:award", "Tarjeta de regalo"]]
   },
 
   menu: {
     nav: "Productos",
     verBoton: "Ver productos →",
-    buscarEj: "Buscar (ej. cuaderno, regalo, colores)…",
+    buscarEj: "Buscar (ej. cuaderno, cinta, bolso, perfume)…",
     script: "Lo que vas a encontrar",
     titulo: "Productos",
     notaPrep: "Te lo apartamos en",
@@ -113,10 +113,25 @@ export const MENU = {
       { nombre: "Cotizá tu lista escolar", desc: "Mandanos la foto de la lista por WhatsApp y te la cotizamos completa.", ...C, precio: "Por WhatsApp" }
     ]}
   ],
+  "Pasamanería": [
+    { titulo: "Pasamanería y manualidades", ico: "scissors", sub: "Para decorar, envolver y crear", unidad: "unid", platos: [
+      { nombre: "Cintas y listones", desc: "Gran variedad de colores, anchos y texturas, por metro o rollo.", ...C },
+      { nombre: "Escarchas, pinturas y pegamentos", desc: "Para manualidades y decoración.", ...C, ico: "palette" },
+      { nombre: "Papel para envolver y forrar", desc: "Pliegos de colores para regalos y proyectos.", ...C },
+      { nombre: "Hilos, lanas y accesorios", desc: "Lo que necesitás para tus manualidades.", ...C }
+    ]}
+  ],
   "Bazar": [
-    { titulo: "Bazar y hogar", ico: "store", sub: "Para el día a día", unidad: "unid", platos: [
-      { nombre: "Artículos de bazar", desc: "Pequeñas cosas útiles para la casa.", ...C },
-      { nombre: "Accesorios", desc: "Detalles y accesorios variados.", ...C }
+    { titulo: "Bolsos y accesorios", ico: "shopping-bag", sub: "Para hombre y mujer", unidad: "unid", platos: [
+      { nombre: "Bolsos y carteras", desc: "Gran variedad de estilos y tamaños.", ...C },
+      { nombre: "Billeteras", desc: "Para hombre y mujer.", ...C, ico: "wallet" },
+      { nombre: "Relojes", desc: "Para regalar o para vos.", ...C, ico: "watch" },
+      { nombre: "Cosmetiqueras y accesorios", desc: "Detalles prácticos para el día a día.", ...C }
+    ]},
+    { titulo: "Belleza y joyería", ico: "sparkles", sub: "Esos detalles para esa persona especial", unidad: "unid", platos: [
+      { nombre: "Maquillaje", desc: "Labiales, sombras, delineadores y más.", ...C },
+      { nombre: "Perfumería", desc: "Perfumes, splash y cremas corporales.", ...C },
+      { nombre: "Joyería y bisutería", desc: "Collares, pulseras, aretes y anillos.", ...C, ico: "gem" }
     ]}
   ],
   "Regalos y detalles": [
