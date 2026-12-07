@@ -45,7 +45,7 @@ export const NEGOCIO = {
     tituloScript: "Esos pequeños detalles",
     titulo: "que marcan la diferencia.",
     texto: "Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería. Contanos qué buscás por WhatsApp y te lo tenemos listo.",
-    imagen: "img/portada.webp",
+    imagen: "img/vitrinas.webp",
     imagenAlt: "Vitrinas con bolsos, joyería, perfumería y maquillaje en Detalles Kreativos",
     badges: [["pencil", "Librería"], ["shopping-bag", "Bolsos y bazar"], ["gem", "Joyería y regalos"]]
   },
