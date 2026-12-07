@@ -20,6 +20,7 @@ Sitio de ISCR Tech para Centro Comercial Ceci's (Cartago). Un solo dominio y hos
 - **Tipografías:** solo fuentes libres (Google Fonts / Fontsource, licencia OFL). Nunca fuentes de marcas registradas.
 - Textos en español de Costa Rica (voseo: "pedí", "armá").
 - WhatsApp: Ceci's, Delicias Vivi y Salón → 8847-2461 · Mundo Patitas → 8880-7387 · Detalles Kreativos → 8497-3177.
+- **Imágenes:** WebP (calidad ~72, lado máx. 1200). Firebase las guarda en caché 30 días, así que **una imagen que se reemplaza lleva nombre nuevo** (ej. `logo-2.webp`), nunca el mismo nombre.
 - Las reglas de sellos del inicio (`LEALTAD` en `js/datos.js`) deben coincidir con las de cada `negocio.js`.
 - **Negocio nuevo:** copiar una carpeta de `fuente/negocios/`, agregarlo en `js/datos.js` (con `tarjetaClase`/`tarjetaIcono` y su CSS `.tl.<clase>`), agregarlo a `pruebas/reglas.test.mjs`, `node construir.mjs`, pruebas en verde, publicar `firestore.rules` y crear su usuario `staff`. Es una ampliación del contrato (se cotiza aparte).
 
