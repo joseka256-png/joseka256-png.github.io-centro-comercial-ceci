@@ -29,6 +29,7 @@ flowchart TD
 ## 3. Publicar
 - [x] Reglas publicadas desde la consola (4 dic 2026) y probadas en vivo.
 - [x] Firebase Hosting activado (sitio `cecis-cartago.web.app`).
+- [x] Dominio `centrocomercialcecis.com` (Namecheap, cuenta de José) conectado: A `199.36.158.100`, TXT `hosting-site=cecis-cartago`, CNAME `www` → `cecis-cartago.web.app.`; `www` redirige al dominio raíz; ambos en dominios autorizados de Auth.
 - [x] Deploy automático: cada push a `main` publica con `.github/workflows/deploy.yml`, sin llaves.
   - Cuenta de servicio `github-deploy@cecis-cartago.iam.gserviceaccount.com` (roles: Administrador de Firebase Hosting, Consumidor de Service Usage).
   - Federación de identidades: grupo y proveedor `github-actions`, solo para el repo `joseka256-png/joseka256-png.github.io-centro-comercial-ceci`.

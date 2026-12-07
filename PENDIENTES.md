@@ -15,9 +15,9 @@ flowchart LR
 
 | # | Qué | Quién | Estado |
 |---|---|---|---|
-| 1 | Elegir y comprar el dominio (ej. `centrocomercialcecis.com`) | José | ⏳ |
+| 1 | Comprar el dominio: `centrocomercialcecis.com` (Namecheap, vence 7 dic 2027) | José | ✅ |
 | 2 | Deploy automático a Firebase Hosting (GitHub Actions, sin llaves) — en línea en `cecis-cartago.web.app` | Claude | ✅ |
-| 3 | Conectar el dominio en Firebase Hosting (registros DNS en el proveedor) | Claude + José | ⏳ |
+| 3 | Conectar el dominio: DNS en Namecheap (A 199.36.158.100, TXT hosting-site=cecis-cartago, CNAME www → cecis-cartago.web.app), `www` redirige al dominio, ambos autorizados en Auth. Falta que Firebase emita el SSL | Claude | ⏳ SSL |
 | 4 | Borrar tarjetas de prueba (8888-7777 y las que se crearon en las pruebas) | Claude, con permiso de José | ⏳ |
 | 5 | Prueba final en el dominio: inicio, 3 páginas, 3 paneles, QR | José + Claude | ⏳ |
 | — | Proyecto Firebase, reglas, 3 usuarios del personal (incluye Detalles Kreativos) | ✅ listo | ✅ |
