@@ -68,7 +68,13 @@ export const NEGOCIO = {
   cta: { titulo: "¿Ya te dio hambre?", texto: "Armá tu pedido y lo tenemos listo a la hora que elijás." }
 };
 
-export const PROMOS = [];
+// Carrusel de fotos (como Mundo Patitas). Cuando el negocio mande afiches de promociones, se agregan aquí
+// con { imagen, alt, afiche: true, desde: "AAAA-MM-DD", hasta: "AAAA-MM-DD" } y cuentan como cambio del mes.
+export const PROMOS = [
+  { imagen: "img/local.webp", alt: "Mostrador de Delicias Vivi", afiche: true },
+  { imagen: "img/plazoleta.webp", alt: "Plazoleta de comidas de Centro Comercial Ceci's", afiche: true },
+  { imagen: "img/portada.webp", alt: "Plazoleta de Delicias Vivi en Centro Comercial Ceci's", afiche: true }
+];
 
 export const MODULOS = { tarjeta: true, granja: false };
 

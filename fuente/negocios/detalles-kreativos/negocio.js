@@ -74,7 +74,13 @@ export const NEGOCIO = {
   cta: { titulo: "¿Buscás algo en especial?", texto: "Escribinos por WhatsApp: te decimos si lo tenemos y te lo apartamos." }
 };
 
-export const PROMOS = [];
+// Carrusel de fotos (como Mundo Patitas). Afiches de promociones nuevos: { imagen, alt, afiche: true, desde, hasta }.
+export const PROMOS = [
+  { imagen: "img/logo-ancho.webp", alt: "Detalles Kreativos, Librería y Bazar", afiche: true },
+  { imagen: "img/fachada.webp", alt: "Fachada de Detalles Kreativos en Centro Comercial Ceci's", afiche: true },
+  { imagen: "img/pasamaneria.webp", alt: "Pasamanería: cintas y listones de todos los colores", afiche: true },
+  { imagen: "img/vitrinas.webp", alt: "Bolsos, joyería, perfumería y maquillaje en Detalles Kreativos", afiche: true }
+];
 
 export const MODULOS = { tarjeta: true, granja: false };
 
