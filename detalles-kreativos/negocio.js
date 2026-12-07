@@ -46,7 +46,7 @@ export const NEGOCIO = {
     titulo: "que marcan la diferencia.",
     texto: "Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería. Contanos qué buscás por WhatsApp y te lo tenemos listo.",
     imagen: "img/portada.webp",
-    imagenAlt: "Local de Detalles Kreativos, Librería y Bazar, en Centro Comercial Ceci's",
+    imagenAlt: "Vitrinas con bolsos, joyería, perfumería y maquillaje en Detalles Kreativos",
     badges: [["pencil", "Librería"], ["shopping-bag", "Bolsos y bazar"], ["gem", "Joyería y regalos"]]
   },
 
@@ -57,7 +57,7 @@ export const NEGOCIO = {
       "Tenemos un amplio catálogo de productos en el área de librería, bazar y pasamanería; así como también tenemos artículos para hombre, mujer, gran variedad de bolsos, billeteras, relojes, maquillaje, perfumería, joyería y todos esos detalles que marcan la diferencia para esa persona especial.",
       "Te esperamos en el Centro Comercial Ceci's, 350 m norte de la Basílica de los Ángeles."
     ],
-    imagenes: [["img/local.webp", "Vitrinas con bolsos, joyería, perfumería y maquillaje en Detalles Kreativos"], ["img/pasamaneria.webp", "Pasamanería: cintas de todos los colores en Detalles Kreativos"]],
+    imagenes: [["img/fachada.webp", "Fachada de Detalles Kreativos, Librería y Bazar, en Centro Comercial Ceci's"], ["img/pasamaneria.webp", "Pasamanería: cintas de todos los colores en Detalles Kreativos"]],
     stats: [["ico:pencil", "Librería"], ["ico:scissors", "Pasamanería"], ["ico:shopping-bag", "Bazar"], ["ico:award", "Tarjeta de regalo"]]
   },
 
