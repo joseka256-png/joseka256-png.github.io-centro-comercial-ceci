@@ -128,7 +128,7 @@ $("#salon").innerHTML = `
         <label>¿Cuántos son niños?<input name="ninos" type="number" inputmode="numeric" min="0" max="999" placeholder="Opcional"></label>
       </div>
       <fieldset class="extras">
-        <legend>¿Te interesa algo más? <small>(lo consultamos por WhatsApp)</small></legend>
+        <legend>¿Te interesa algo más?</legend>
         ${SALON.reserva.extras.map(x => `<label class="chip"><input type="checkbox" name="extras" value="${esc(x)}"><span>${esc(x)}</span></label>`).join("")}
       </fieldset>
       <label class="nota">Comentarios<textarea name="comentarios" rows="3" placeholder="Ej. temática, decoración que te gustaría, si necesitás llegar antes a decorar…"></textarea></label>
