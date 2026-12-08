@@ -106,9 +106,69 @@ $("#salon").innerHTML = `
       <p class="intro">${esc(SALON.texto)}</p>
       <ul>${SALON.incluye.map(i => `<li>${ico("check")}${esc(i)}</li>`).join("")}</ul>
       <p class="capacidad">Capacidad: ${esc(SALON.capacidad)}</p>
-      <a class="btn btn-primario" href="${wa(SALON.whatsapp, "Hola, quisiera cotizar el Salón de Eventos Ceci. Fecha: ___ · Tipo de evento: ___ · Personas: ___")}" target="_blank" rel="noopener">${icoWA} Cotizar mi evento</a>
+      <a class="btn btn-primario" href="#reserva">${ico("fiesta")} Reservar mi fecha</a>
     </div>
+  </div>
+  <div class="envoltura">
+    <form class="reserva aparecer" id="reserva" novalidate>
+      <div class="reserva-cab">
+        <span class="ojo">Reservas</span>
+        <h3>Reservá tu fecha</h3>
+        <p>Llená los datos y te abrimos WhatsApp con el mensaje listo para enviar al centro comercial. La reserva queda confirmada cuando te respondamos.</p>
+      </div>
+      <div class="campos">
+        <label>Nombre completo *<input name="nombre" autocomplete="name" required placeholder="Ej. María Solano"></label>
+        <label>Teléfono *<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej. 8888-8888" pattern="[0-9 +-]{8,}"></label>
+        <label>Fecha del evento *<input name="fecha" type="date" required></label>
+        <label>Tipo de evento *<select name="tipo" required><option value="">Elegí una opción</option>${SALON.reserva.tiposEvento.map(t => `<option>${esc(t)}</option>`).join("")}</select></label>
+        <label>Hora de inicio *<input name="inicio" type="time" required></label>
+        <label>Hora de finalización *<input name="fin" type="time" required></label>
+        <label>Personas *<input name="personas" type="number" inputmode="numeric" min="1" max="999" required placeholder="Ej. 40"></label>
+        <label>¿Cuántos son niños?<input name="ninos" type="number" inputmode="numeric" min="0" max="999" placeholder="Opcional"></label>
+      </div>
+      <fieldset class="extras">
+        <legend>¿Te interesa algo más? <small>(lo consultamos por WhatsApp)</small></legend>
+        ${SALON.reserva.extras.map(x => `<label class="chip"><input type="checkbox" name="extras" value="${esc(x)}"><span>${esc(x)}</span></label>`).join("")}
+      </fieldset>
+      <label class="nota">Comentarios<textarea name="comentarios" rows="3" placeholder="Ej. temática, decoración que te gustaría, si necesitás llegar antes a decorar…"></textarea></label>
+      <p class="reserva-error" id="reservaError" role="alert" hidden></p>
+      <button class="btn btn-wa" type="submit">${icoWA} Enviar solicitud por WhatsApp</button>
+    </form>
   </div>`;
+
+// ---------- formulario de reserva → WhatsApp ----------
+{
+  const f = $("#reserva");
+  const hoyCR = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);   // fecha de Costa Rica (UTC-6)
+  f.fecha.min = hoyCR;
+  f.addEventListener("input", () => { $("#reservaError").hidden = true; });
+  const fechaBonita = v => { const t = new Date(v + "T12:00:00-06:00").toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "America/Costa_Rica" }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const hora12 = v => { const [h, m] = v.split(":").map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "a. m." : "p. m."}`; };
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("#reservaError"); err.hidden = true;
+    const malo = [...f.querySelectorAll("[required]")].find(c => !c.value.trim() || !c.checkValidity());
+    if (malo) { err.textContent = "Revisá el campo: " + malo.closest("label").firstChild.textContent.replace("*", "").trim() + "."; err.hidden = false; malo.focus(); return; }
+    if (f.fecha.value < hoyCR) { err.textContent = "La fecha del evento no puede ser anterior a hoy."; err.hidden = false; f.fecha.focus(); return; }
+    if (f.fin.value <= f.inicio.value) { err.textContent = "La hora de finalización debe ser después de la hora de inicio."; err.hidden = false; f.fin.focus(); return; }
+    const extras = [...f.querySelectorAll("[name=extras]:checked")].map(c => c.value);
+    const lineas = [
+      "Hola, quiero reservar el *Salón de Eventos Ceci*:",
+      "",
+      `👤 *Nombre:* ${f.nombre.value.trim()}`,
+      `📞 *Teléfono:* ${f.telefono.value.trim()}`,
+      `📅 *Fecha:* ${fechaBonita(f.fecha.value)}`,
+      `🕒 *Horario:* ${hora12(f.inicio.value)} a ${hora12(f.fin.value)}`,
+      `🎉 *Tipo de evento:* ${f.tipo.value}`,
+      `👥 *Personas:* ${f.personas.value}${f.ninos.value ? ` (${f.ninos.value} niños)` : ""}`,
+      extras.length ? `✨ *Me interesa:* ${extras.join(", ")}` : null,
+      f.comentarios.value.trim() ? `📝 *Comentarios:* ${f.comentarios.value.trim()}` : null,
+      "",
+      "¿Está disponible esa fecha?"
+    ].filter(l => l !== null);
+    window.open(wa(SALON.whatsapp, lineas.join("\n")), "_blank", "noopener");
+  });
+}
 
 // ---------- visítenos ----------
 $("#datosVisita").innerHTML = `

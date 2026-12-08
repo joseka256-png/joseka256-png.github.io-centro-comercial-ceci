@@ -111,5 +111,10 @@ export const SALON = {
   texto: "Un espacio techado, decorado y listo para celebrar: cumpleaños, baby showers, bautizos, primeras comuniones, reuniones familiares y de empresa.",
   incluye: ["Mesas y sillas", "Decoración de telas", "Jardín vertical para fotos", "Área techada"],   // PENDIENTE: confirmar
   capacidad: "Por confirmar",                 // PENDIENTE
-  whatsapp: "50688472461"
+  whatsapp: "50688472461",
+  // Formulario de reserva: arma el mensaje y lo abre en el WhatsApp del centro comercial (no guarda datos).
+  reserva: {
+    tiposEvento: ["Cumpleaños", "Baby shower", "Bautizo", "Primera comunión", "Boda o aniversario", "Reunión familiar", "Actividad de empresa", "Otro"],
+    extras: ["Comida de Delicias Vivi", "Decoración", "Sonido o música", "Pastel o mesa de postres"]
+  }
 };

@@ -158,6 +158,24 @@ nav.menu a:hover{background:var(--arena);color:var(--tinta)}
 .salon li{display:flex;gap:10px;align-items:center;font-weight:600}
 .salon li svg{width:22px;height:22px;color:var(--naranja);flex:none}
 .salon .capacidad{font-size:.9rem;color:var(--tinta-2);margin-bottom:22px}
+.salon .envoltura + .envoltura{display:block;margin-top:56px}
+.reserva{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:34px;border-top:6px solid var(--naranja);scroll-margin-top:90px}
+.reserva-cab h3{font-size:clamp(1.5rem,3vw,2rem);margin:8px 0 6px}
+.reserva-cab p{color:var(--tinta-2);max-width:640px}
+.reserva .campos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;margin:24px 0 20px}
+.reserva label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9rem}
+.reserva input,.reserva select,.reserva textarea{font:500 1rem var(--texto);color:var(--tinta);background:var(--crema);border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;width:100%}
+.reserva input:focus,.reserva select:focus,.reserva textarea:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(228,103,43,.18);background:#fff}
+.reserva .extras{border:0;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.reserva .extras legend{font-weight:700;font-size:.9rem;margin-bottom:10px}
+.reserva .extras legend small{font-weight:500;color:var(--tinta-2)}
+.reserva .chip{flex-direction:row;cursor:pointer}
+.reserva .chip input{position:absolute;opacity:0;width:1px;height:1px}
+.reserva .chip span{padding:9px 16px;border-radius:999px;border:1.5px solid var(--linea);background:var(--crema);font-weight:600;transition:.15s}
+.reserva .chip input:checked + span{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.reserva .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(228,103,43,.3)}
+.reserva .nota{margin-bottom:20px}
+.reserva-error{background:#FDECEA;color:#9B1C1C;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:600}
 
 /* publicidad */
 .anuncie{margin-top:10px;background:var(--arena);border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -222,6 +240,9 @@ footer a{color:#FFB98F}
   .grilla-negocios{grid-template-columns:1fr}
   .seccion,.negocio{padding:70px 0}
   .salon ul{grid-template-columns:1fr}
+  .reserva{padding:24px 18px}
+  .reserva .campos{grid-template-columns:1fr 1fr;gap:14px}
+  .reserva .campos label:nth-child(-n+4){grid-column:1/-1}
   .anuncie{padding:28px}
 }
 @media (prefers-reduced-motion:reduce){.cinta div{animation:none}.aparecer{opacity:1;transform:none}}
