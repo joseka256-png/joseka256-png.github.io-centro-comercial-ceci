@@ -110,7 +110,7 @@ export const SALON = {
   foto: "assets/img/salon-eventos.webp",
   texto: "Un espacio techado, decorado y listo para celebrar: cumpleaños, baby showers, bautizos, primeras comuniones, reuniones familiares y de empresa.",
   incluye: ["Mesas y sillas", "Decoración de telas", "Jardín vertical para fotos", "Área techada"],   // PENDIENTE: confirmar
-  capacidad: "Por confirmar",                 // PENDIENTE
+  capacidad: "70 personas",
   whatsapp: "50688472461",
   // Formulario de reserva: arma el mensaje y lo abre en el WhatsApp del centro comercial (no guarda datos).
   reserva: {
