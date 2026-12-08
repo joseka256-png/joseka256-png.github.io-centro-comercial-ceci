@@ -175,6 +175,7 @@ nav.menu a:hover{background:var(--arena);color:var(--tinta)}
 .reserva .chip input:checked + span{background:var(--naranja);border-color:var(--naranja);color:#fff}
 .reserva .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(228,103,43,.3)}
 .reserva .nota{margin-bottom:20px}
+.reserva .otro-tipo[hidden]{display:none}
 .reserva-error{background:#FDECEA;color:#9B1C1C;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:600}
 
 /* publicidad */
@@ -242,7 +243,7 @@ footer a{color:#FFB98F}
   .salon ul{grid-template-columns:1fr}
   .reserva{padding:24px 18px}
   .reserva .campos{grid-template-columns:1fr 1fr;gap:14px}
-  .reserva .campos label:nth-child(-n+4){grid-column:1/-1}
+  .reserva .campos label:nth-child(-n+5){grid-column:1/-1}
   .anuncie{padding:28px}
 }
 @media (prefers-reduced-motion:reduce){.cinta div{animation:none}.aparecer{opacity:1;transform:none}}
