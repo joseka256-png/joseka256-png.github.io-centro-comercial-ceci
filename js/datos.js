@@ -14,9 +14,8 @@ export const CENTRO = {
   direccion: "350 m norte de la Basílica de Nuestra Señora de los Ángeles, Cartago",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
   mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
-  horario: [                                  // PENDIENTE: confirmar horario real
-    ["Lunes a sábado", "Por confirmar"],
-    ["Domingo", "Por confirmar"]
+  horario: [
+    ["Todos los días", "7:00 a. m. a 10:00 p. m."]
   ],
   pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]  // PENDIENTE: confirmar
 };
@@ -85,8 +84,8 @@ export const NEGOCIOS = [
 // =========================================================
 export const LEALTAD = {
   "mundo-patitas": { meta: 10, montoMinimo: 10000, premio: "Un snack o juguete de regalo" },
-  "delicias-vivi": { meta: 8,  montoMinimo: 5000,  premio: "Una hamburguesa gratis" },
-  "detalles-kreativos": { meta: 10, montoMinimo: 5000, premio: "Un detalle de regalo" }
+  "delicias-vivi": { meta: 8,  montoMinimo: 10000,  premio: "Una hamburguesa gratis" },
+  "detalles-kreativos": { meta: 10, montoMinimo: 10000, premio: "Un detalle de regalo" }
 };
 
 // =========================================================

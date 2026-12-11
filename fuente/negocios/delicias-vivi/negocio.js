@@ -149,7 +149,7 @@ export const MENU = {
 /* TARJETA DE CLIENTE FRECUENTE — propia de Delicias Vivi */
 export const LEALTAD = {
   meta: 8,                      // PENDIENTE
-  montoMinimo: 5000,            // PENDIENTE
+  montoMinimo: 10000,           // acordado con el cliente (dic 2026)
   modo: "porCompra",
   premio: "Hamburguesa gratis", // PENDIENTE
   qr: true, qrMinutos: 3, esperaMinutos: 120

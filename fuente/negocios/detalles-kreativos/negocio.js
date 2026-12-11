@@ -100,7 +100,7 @@ export const CONFIG = {
   direccion: "Centro Comercial Ceci's, 350 m norte de la Basílica de los Ángeles, Cartago",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
   mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
-  horario: [["Lunes a sábado", "Por confirmar"], ["Domingo", "Por confirmar"]],   // PENDIENTE
+  horario: [["Lunes a viernes", "9:00 a. m. a 7:00 p. m."], ["Sábado y domingo", "8:00 a. m. a 6:00 p. m."]],
   pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
 };
 
@@ -151,7 +151,7 @@ export const MENU = {
 /* TARJETA DE REGALO — propia de Detalles Kreativos. PENDIENTE: monto, sellos y regalo. */
 export const LEALTAD = {
   meta: 10,                     // PENDIENTE
-  montoMinimo: 5000,            // PENDIENTE
+  montoMinimo: 10000,           // acordado con el cliente (dic 2026)
   modo: "porCompra",
   premio: "Un detalle de regalo",   // PENDIENTE
   qr: true, qrMinutos: 3, esperaMinutos: 120
