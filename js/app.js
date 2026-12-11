@@ -78,7 +78,7 @@ const vigentes = (EVENTOS || []).filter(e => e && e.titulo && (!e.desde || e.des
   .sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
 $("#listaEventos").innerHTML = vigentes.length ? vigentes.map(e => `
   <article class="evento aparecer">
-    ${e.imagen ? `<div class="ev-img"><img src="${esc(e.imagen)}" alt="${esc(e.titulo)}" loading="lazy"></div>` : ""}
+    ${e.imagen ? `<div class="ev-img"><img src="${esc(e.imagen)}" alt="${esc(e.titulo)}" ></div>` : ""}
     <div class="ev-info">
       ${e.fecha ? `<span class="ev-fecha">${ico("fiesta")} ${esc(fechaLarga(e.fecha))}${e.hora ? " · " + esc(e.hora) : ""}</span>` : ""}
       <h3>${esc(e.titulo)}</h3>
@@ -177,12 +177,18 @@ $("#salon").innerHTML = `
   });
 }
 
+const insigniaPago = (p, base, icoEfectivo) => /sinpe/i.test(p)
+  ? `<div class="pago-ins"><img src="${base}sinpe-movil.webp" alt="SINPE Móvil" ></div>`
+  : /tarjeta/i.test(p)
+  ? `<div class="pago-ins"><div class="logos"><img src="${base}visa.webp" alt="Visa"><img src="${base}mastercard.webp" alt="Mastercard"></div><small>Crédito y débito</small></div>`
+  : `<div class="pago-ins"><span class="ef">${icoEfectivo} ${p}</span></div>`;
+
 // ---------- visítenos ----------
 $("#datosVisita").innerHTML = `
   <div class="dato">${ico("pin")}<div><b>Dirección</b><a href="${CENTRO.mapsUrl}" target="_blank" rel="noopener">${esc(CENTRO.direccion)}</a></div></div>
   <div class="dato">${ico("tel")}<div><b>Teléfono del centro comercial</b><a href="tel:${CENTRO.telefono.replace("-", "")}">${esc(CENTRO.telefono)}</a></div></div>
   <div class="dato">${ico("reloj")}<div style="flex:1"><b>Horario</b>${CENTRO.horario.map(([d, h]) => `<div class="horario-fila"><span>${esc(d)}</span><span>${esc(h)}</span></div>`).join("")}</div></div>
-  <div class="dato">${ico("pago")}<div><b>Formas de pago</b><span>${CENTRO.pagos.map(esc).join(" · ")}</span></div></div>
+  <div class="dato">${ico("pago")}<div style="flex:1"><b>Formas de pago</b><div class="pagos-insignias">${CENTRO.pagos.map(p => insigniaPago(esc(p), "assets/img/pagos/", ico("efectivo"))).join("")}</div></div></div>
   <div class="como-llegar">
     <a class="btn btn-waze" href="${CENTRO.wazeUrl}" target="_blank" rel="noopener">${ico("ruta")} Ir con Waze</a>
     <a class="btn btn-mapas" href="${CENTRO.mapsUrl}" target="_blank" rel="noopener">${ico("pin")} Google Maps</a>

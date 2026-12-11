@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detalles Kreativos | Librería y Bazar en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería en Centro Comercial Ceci's, Cartago. Consultá por WhatsApp y sumá sellos con tu tarjeta de regalo.">
-<link rel="icon" href="favicon.png?v=mxj6z8th">
+<link rel="icon" href="favicon.png?v=mxj8lu98">
 <meta property="og:title" content="Detalles Kreativos · Librería y Bazar">
 <meta property="og:description" content="Librería, bazar, pasamanería, bolsos, relojes, maquillaje, perfumería y joyería: esos detalles que marcan la diferencia.">
 <meta property="og:image" content="img/portada.jpg">
@@ -365,6 +365,13 @@
   .sello.premio{border-color:#fff;color:#fff}
   .sello.premio.on{background:#fff;border-color:#fff;color:#B5197A}
 .express{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.14)}.express b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.express b svg{width:20px;height:20px}
+.pagos-insignias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;max-width:520px}
+.pago-ins{height:80px;min-width:0;background:#fff;border:1px solid #E6DDD2;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px;box-shadow:0 6px 16px -12px rgba(0,0,0,.35);color:#2A1D14}
+.pago-ins img{max-height:52px;max-width:100%;object-fit:contain}
+.pago-ins .logos{display:flex;gap:6px;align-items:center;justify-content:center;max-width:100%}.pago-ins .logos img{height:30px;width:auto;min-width:0;flex:0 1 auto}
+.pago-ins small{font:700 .72rem/1.1 system-ui,sans-serif;letter-spacing:.02em;color:#4A3B30;text-transform:uppercase;text-align:center}
+.pago-ins .ef{font:800 1rem system-ui,sans-serif;display:flex;flex-direction:column;gap:2px;align-items:center}.pago-ins .ef svg{width:28px;height:28px}
+@media (max-width:420px){.pago-ins{height:72px;padding:6px}.pago-ins .logos img{height:24px}.pago-ins small{font-size:.62rem}}
 </style>
 </head>
 <body>
@@ -372,7 +379,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos"></a>
+    <a href="#inicio"><img src="logo.png?v=mxj8lu98" alt="Detalles Kreativos"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Productos</a></li>
@@ -477,7 +484,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mxj8lu98" alt="Detalles Kreativos"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -568,7 +575,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos">
+    <img src="logo.png?v=mxj8lu98" alt="Detalles Kreativos">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Detalles Kreativos · Librería y Bazar · <a href="personal.html" style="text-decoration:underline">Acceso personal</a></small>
   </div>
@@ -601,8 +608,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mxj6z8th";
-import { icono } from "./iconos.js?v=mxj6z8th";
+import * as N from "./negocio.js?v=mxj8lu98";
+import { icono } from "./iconos.js?v=mxj8lu98";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -723,7 +730,13 @@ document.getElementById("telefonos").innerHTML = CONFIG.telefonos.map(t=>`<a cla
 document.getElementById("telsFooter").innerHTML = CONFIG.telefonos.map(t=>`<a href="tel:+506${telDigitos(t)}">${t}</a>`).join(" · ");
 document.getElementById("horario").innerHTML = CONFIG.horario.map(([d,h])=>`<li><span>${d}</span><span>${h}</span></li>`).join("");
 const icoPago = p => /sinpe/i.test(p) ? "smartphone" : /tarjeta/i.test(p) ? "credit-card" : /efectivo/i.test(p) ? "banknote" : "wallet";
-document.getElementById("pagos").innerHTML = CONFIG.pagos.map((p,i)=>`<span class="chip ${p.includes("SINPE")?"sinpe":""}">${icono(icoPago(p))} ${esc(p)}</span>`).join("");
+const insigniaPago = (p, base, icoEfectivo) => /sinpe/i.test(p)
+  ? `<div class="pago-ins"><img src="${base}sinpe-movil.webp" alt="SINPE Móvil" ></div>`
+  : /tarjeta/i.test(p)
+  ? `<div class="pago-ins"><div class="logos"><img src="${base}visa.webp" alt="Visa"><img src="${base}mastercard.webp" alt="Mastercard"></div><small>Crédito y débito</small></div>`
+  : `<div class="pago-ins"><span class="ef">${icoEfectivo} ${p}</span></div>`;
+document.getElementById("pagos").className = "pagos-insignias";
+document.getElementById("pagos").innerHTML = CONFIG.pagos.map(p => insigniaPago(esc(p), "/assets/img/pagos/", icono("banknote"))).join("");
 if (CONFIG.express?.telefonos?.length) {
   document.getElementById("telefonos").insertAdjacentHTML("afterend", `<div class="express"><b>${icono("bike")} Servicio express</b>${CONFIG.express.telefonos.map(t=>`<a class="tel-link" href="tel:+506${telDigitos(t)}">${icono("phone")} ${t}</a>`).join("")}</div>`);
 }
@@ -911,7 +924,7 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mxj6z8th"></script>
+<script type="module" src="tarjeta.js?v=mxj8lu98"></script>
 <script type="module" src="/js/temporada.js"></script>
 </body>
 </html>

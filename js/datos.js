@@ -19,7 +19,7 @@ export const CENTRO = {
   horario: [
     ["Todos los días", "7:00 a. m. a 10:00 p. m."]
   ],
-  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]  // PENDIENTE: confirmar
+  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]
 };
 
 // =========================================================

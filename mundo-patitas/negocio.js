@@ -97,7 +97,7 @@ export const CONFIG = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
   mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
   horario: [["Lunes a viernes", "9:00 a. m. a 7:00 p. m."], ["Sábado y domingo", "8:00 a. m. a 6:00 p. m."]],
-  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
+  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]
 };
 
 /* MENÚ — precios de la lista de Mundo Patitas (dic 2026). Por ahora solo gatos.

@@ -91,7 +91,7 @@ export const CONFIG = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
   mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
   horario: [["Miércoles, jueves y domingo", "5:00 p. m. a 9:00 p. m."], ["Viernes y sábado", "5:00 p. m. a 10:00 p. m."], ["Lunes y martes", "Cerrado"]],
-  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
+  pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]
 };
 
 /* MENÚ — pizarra del local (dic 2026). El segundo precio es "con papas".
