@@ -347,6 +347,7 @@
   .demo-caja .btn{padding:9px 16px;font-size:.88rem}
 {{{fuentesCss}}}
 {{{tarjetaCss}}}
+.express{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.14)}.express b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.express b svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -735,6 +736,9 @@ document.getElementById("telsFooter").innerHTML = CONFIG.telefonos.map(t=>`<a hr
 document.getElementById("horario").innerHTML = CONFIG.horario.map(([d,h])=>`<li><span>${d}</span><span>${h}</span></li>`).join("");
 const icoPago = p => /sinpe/i.test(p) ? "smartphone" : /tarjeta/i.test(p) ? "credit-card" : /efectivo/i.test(p) ? "banknote" : "wallet";
 document.getElementById("pagos").innerHTML = CONFIG.pagos.map((p,i)=>`<span class="chip ${p.includes("SINPE")?"sinpe":""}">${icono(icoPago(p))} ${esc(p)}</span>`).join("");
+if (CONFIG.express?.telefonos?.length) {
+  document.getElementById("telefonos").insertAdjacentHTML("afterend", `<div class="express"><b>${icono("bike")} Servicio express</b>${CONFIG.express.telefonos.map(t=>`<a class="tel-link" href="tel:+506${telDigitos(t)}">${icono("phone")} ${t}</a>`).join("")}</div>`);
+}
 if (CONFIG.correo) {
   const mail = `<a class="tel-link" href="mailto:${esc(CONFIG.correo)}">${icono("mail")} ${esc(CONFIG.correo)}</a>`;
   document.getElementById("telefonos").insertAdjacentHTML("beforeend", mail);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delicias Vivi | Comidas rápidas en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Empanadas, hamburguesas, bocadillos y antojitos desde 2016. Pedí por WhatsApp y sumá sellos con tu tarjeta de cliente frecuente.">
-<link rel="icon" href="favicon.png?v=mxj6om4r">
+<link rel="icon" href="favicon.png?v=mxj6z8s6">
 <meta property="og:title" content="Delicias Vivi · Comidas rápidas desde 2016">
 <meta property="og:description" content="Empanadas, hamburguesas, bocadillos y antojitos en Centro Comercial Ceci's.">
 <meta property="og:image" content="img/portada.jpg">
@@ -361,6 +361,7 @@
   .sello.on{background:#F5B921;border:2px solid #F5B921;color:#7A1F1A;box-shadow:0 6px 16px rgba(0,0,0,.18)}
   .sello.premio{border-color:#fff;color:#fff}
   .sello.premio.on{background:#F5B921;border-color:#F5B921;color:#7A1F1A}
+.express{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.14)}.express b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.express b svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -368,7 +369,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mxj6om4r" alt="Delicias Vivi"></a>
+    <a href="#inicio"><img src="logo.png?v=mxj6z8s6" alt="Delicias Vivi"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Menú</a></li>
@@ -404,7 +405,8 @@
     <div class="hero-img">
       <img class="foto" src="img/portada.webp" alt="Plazoleta de Delicias Vivi en Centro Comercial Ceci's">
 <div class="badge b1"><span><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M4 15h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4ZM5 11a7 7 0 0 1 14 0" /> <path d="M3 15l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2" /></svg></span> Hecho al momento</div>
-      <div class="badge b2"><span><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg></span> Cliente frecuente</div>
+      <div class="badge b2"><span><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5" /> <circle cx="5.5" cy="17.5" r="3.5" /> <circle cx="15" cy="5" r="1" /> <path d="M12 17.5V14l-3-3 4-3 2 3h2" /></svg></span> Servicio express</div>
+      <div class="badge b3"><span><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg></span> Cliente frecuente</div>
     </div>
   </div>
 </section>
@@ -472,7 +474,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mxj6om4r" alt="Delicias Vivi"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mxj6z8s6" alt="Delicias Vivi"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -562,7 +564,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mxj6om4r" alt="Delicias Vivi">
+    <img src="logo.png?v=mxj6z8s6" alt="Delicias Vivi">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Delicias Vivi · Comidas rápidas desde 2016 · <a href="personal.html" style="text-decoration:underline">Acceso personal</a></small>
   </div>
@@ -595,8 +597,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mxj6om4r";
-import { icono } from "./iconos.js?v=mxj6om4r";
+import * as N from "./negocio.js?v=mxj6z8s6";
+import { icono } from "./iconos.js?v=mxj6z8s6";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -718,6 +720,9 @@ document.getElementById("telsFooter").innerHTML = CONFIG.telefonos.map(t=>`<a hr
 document.getElementById("horario").innerHTML = CONFIG.horario.map(([d,h])=>`<li><span>${d}</span><span>${h}</span></li>`).join("");
 const icoPago = p => /sinpe/i.test(p) ? "smartphone" : /tarjeta/i.test(p) ? "credit-card" : /efectivo/i.test(p) ? "banknote" : "wallet";
 document.getElementById("pagos").innerHTML = CONFIG.pagos.map((p,i)=>`<span class="chip ${p.includes("SINPE")?"sinpe":""}">${icono(icoPago(p))} ${esc(p)}</span>`).join("");
+if (CONFIG.express?.telefonos?.length) {
+  document.getElementById("telefonos").insertAdjacentHTML("afterend", `<div class="express"><b>${icono("bike")} Servicio express</b>${CONFIG.express.telefonos.map(t=>`<a class="tel-link" href="tel:+506${telDigitos(t)}">${icono("phone")} ${t}</a>`).join("")}</div>`);
+}
 if (CONFIG.correo) {
   const mail = `<a class="tel-link" href="mailto:${esc(CONFIG.correo)}">${icono("mail")} ${esc(CONFIG.correo)}</a>`;
   document.getElementById("telefonos").insertAdjacentHTML("beforeend", mail);
@@ -902,7 +907,7 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mxj6om4r"></script>
+<script type="module" src="tarjeta.js?v=mxj6z8s6"></script>
 <script type="module" src="/js/temporada.js"></script>
 </body>
 </html>

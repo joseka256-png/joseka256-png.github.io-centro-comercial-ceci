@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Detalles Kreativos | Librería y Bazar en Centro Comercial Ceci's, Cartago</title>
 <meta name="description" content="Librería, bazar y pasamanería; bolsos, billeteras, relojes, maquillaje, perfumería y joyería en Centro Comercial Ceci's, Cartago. Consultá por WhatsApp y sumá sellos con tu tarjeta de regalo.">
-<link rel="icon" href="favicon.png?v=mxj6om67">
+<link rel="icon" href="favicon.png?v=mxj6z8th">
 <meta property="og:title" content="Detalles Kreativos · Librería y Bazar">
 <meta property="og:description" content="Librería, bazar, pasamanería, bolsos, relojes, maquillaje, perfumería y joyería: esos detalles que marcan la diferencia.">
 <meta property="og:image" content="img/portada.jpg">
@@ -364,6 +364,7 @@
   .sello.on{background:#fff;border:2px solid #fff;color:#B5197A;box-shadow:0 6px 16px rgba(0,0,0,.18)}
   .sello.premio{border-color:#fff;color:#fff}
   .sello.premio.on{background:#fff;border-color:#fff;color:#B5197A}
+.express{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.14)}.express b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.express b svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -371,7 +372,7 @@
 
 <header>
   <nav class="nav wrap">
-    <a href="#inicio"><img src="logo.png?v=mxj6om67" alt="Detalles Kreativos"></a>
+    <a href="#inicio"><img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos"></a>
     <ul id="links">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#menu">Productos</a></li>
@@ -476,7 +477,7 @@
               <small>Tarjeta de cliente</small>
               <div class="nombre" id="cNombre">Tu nombre aquí</div>
             </div>
-            <div class="vcard-logo"><img src="logo.png?v=mxj6om67" alt="Detalles Kreativos"></div>
+            <div class="vcard-logo"><img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos"></div>
           </div>
           <div class="sellos" id="sellos"></div>
           <div class="vcard-bottom">
@@ -567,7 +568,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="logo.png?v=mxj6om67" alt="Detalles Kreativos">
+    <img src="logo.png?v=mxj6z8th" alt="Detalles Kreativos">
     <p class="tels" style="margin-bottom:6px" id="telsFooter"></p>
     <small>© <span id="year"></span> Detalles Kreativos · Librería y Bazar · <a href="personal.html" style="text-decoration:underline">Acceso personal</a></small>
   </div>
@@ -600,8 +601,8 @@
 
 
 <script type="module">
-import * as N from "./negocio.js?v=mxj6om67";
-import { icono } from "./iconos.js?v=mxj6om67";
+import * as N from "./negocio.js?v=mxj6z8th";
+import { icono } from "./iconos.js?v=mxj6z8th";
 const { NEGOCIO, CONFIG, MENU } = N;
 
 /* ====================== lógica ====================== */
@@ -723,6 +724,9 @@ document.getElementById("telsFooter").innerHTML = CONFIG.telefonos.map(t=>`<a hr
 document.getElementById("horario").innerHTML = CONFIG.horario.map(([d,h])=>`<li><span>${d}</span><span>${h}</span></li>`).join("");
 const icoPago = p => /sinpe/i.test(p) ? "smartphone" : /tarjeta/i.test(p) ? "credit-card" : /efectivo/i.test(p) ? "banknote" : "wallet";
 document.getElementById("pagos").innerHTML = CONFIG.pagos.map((p,i)=>`<span class="chip ${p.includes("SINPE")?"sinpe":""}">${icono(icoPago(p))} ${esc(p)}</span>`).join("");
+if (CONFIG.express?.telefonos?.length) {
+  document.getElementById("telefonos").insertAdjacentHTML("afterend", `<div class="express"><b>${icono("bike")} Servicio express</b>${CONFIG.express.telefonos.map(t=>`<a class="tel-link" href="tel:+506${telDigitos(t)}">${icono("phone")} ${t}</a>`).join("")}</div>`);
+}
 if (CONFIG.correo) {
   const mail = `<a class="tel-link" href="mailto:${esc(CONFIG.correo)}">${icono("mail")} ${esc(CONFIG.correo)}</a>`;
   document.getElementById("telefonos").insertAdjacentHTML("beforeend", mail);
@@ -907,7 +911,7 @@ if (G && $g("granja")) {
 
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
 </script>
-<script type="module" src="tarjeta.js?v=mxj6om67"></script>
+<script type="module" src="tarjeta.js?v=mxj6z8th"></script>
 <script type="module" src="/js/temporada.js"></script>
 </body>
 </html>

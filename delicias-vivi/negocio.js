@@ -43,7 +43,7 @@ export const NEGOCIO = {
     texto: "Empanadas, hamburguesas, bocadillos y antojitos para compartir en la plazoleta de Ceci's. Armá tu pedido y pasalo a recoger.",
     imagen: "img/portada.webp",
     imagenAlt: "Plazoleta de Delicias Vivi en Centro Comercial Ceci's",
-    badges: [["hamburger", "Hecho al momento"], ["award", "Cliente frecuente"]]
+    badges: [["hamburger", "Hecho al momento"], ["bike", "Servicio express"], ["award", "Cliente frecuente"]]
   },
 
   historia: {
@@ -81,6 +81,7 @@ export const MODULOS = { tarjeta: true, granja: false };
 export const CONFIG = {
   whatsapp: "50688472461",
   telefonos: ["8847-2461"],
+  express: { telefonos: ["7112-3685", "8847-2461"] },   // del afiche del cliente (dic 2026)
   correo: "",
   soporteWhatsapp: "50686901930",   // soporte técnico ISCR Tech (panel del personal)
   tiempoPrep: "15–25 min",
