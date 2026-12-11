@@ -25,6 +25,10 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
 .btn-primario:hover{background:var(--naranja-osc)}
 .btn-claro{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
 .btn-wa{background:#1FAF55;color:#fff}
+.btn-waze{background:#33CCFF;color:#0B2733}
+.btn-mapas{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
+.como-llegar{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 22px}
+.como-llegar .btn svg{width:20px;height:20px}
 
 /* aviso de prueba */
 .aviso-demo{background:var(--tinta);color:#FFE7D6;font-size:.82rem;text-align:center;padding:7px 16px}

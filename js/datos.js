@@ -12,8 +12,10 @@ export const CENTRO = {
   telefono: "8847-2461",
   whatsapp: "50688472461",
   direccion: "350 m norte de la Basílica de Nuestra Señora de los Ángeles, Cartago",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
-  mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
+  coordenadas: [9.8678172, -83.9120809],      // ficha de Google Maps "Centro comercial Ceci"
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro%20comercial%20Ceci&query_place_id=ChIJmQydWgDfoI8R5TW90JtBfMQ",
+  wazeUrl: "https://waze.com/ul?ll=9.8678172,-83.9120809&navigate=yes",
+  mapaEmbed: "https://maps.google.com/maps?q=9.8678172,-83.9120809&z=17&output=embed",
   horario: [
     ["Todos los días", "7:00 a. m. a 10:00 p. m."]
   ],
@@ -83,9 +85,9 @@ export const NEGOCIOS = [
 //  PENDIENTE: monto mínimo, meta de sellos y premio con cada dueño.
 // =========================================================
 export const LEALTAD = {
-  "mundo-patitas": { meta: 10, montoMinimo: 10000, premio: "Un snack o juguete de regalo" },
-  "delicias-vivi": { meta: 8,  montoMinimo: 10000,  premio: "Una hamburguesa gratis" },
-  "detalles-kreativos": { meta: 10, montoMinimo: 10000, premio: "Un detalle de regalo" }
+  "mundo-patitas": { meta: 10, montoMinimo: 10000, premio: "Un regalo" },
+  "delicias-vivi": { meta: 10, montoMinimo: 10000, premio: "Un combo de regalo" },
+  "detalles-kreativos": { meta: 10, montoMinimo: 10000, premio: "Un regalo" }
 };
 
 // =========================================================

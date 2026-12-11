@@ -89,7 +89,7 @@ export const CONFIG = {
   direccion: "Centro Comercial Ceci's, 350 m norte de la Basílica de los Ángeles, Cartago",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Ceci%27s+Cartago+Costa+Rica",
   mapaEmbed: "https://maps.google.com/maps?q=350+norte+Bas%C3%ADlica+de+los+%C3%81ngeles+Cartago+Costa+Rica&z=16&output=embed",
-  horario: [["Lunes a sábado", "Por confirmar"], ["Domingo", "Por confirmar"]],   // PENDIENTE
+  horario: [["Miércoles, jueves y domingo", "5:00 p. m. a 9:00 p. m."], ["Viernes y sábado", "5:00 p. m. a 10:00 p. m."], ["Lunes y martes", "Cerrado"]],
   pagos: ["Efectivo", "SINPE Móvil", "Tarjeta"]                                   // PENDIENTE
 };
 
@@ -148,10 +148,10 @@ export const MENU = {
 
 /* TARJETA DE CLIENTE FRECUENTE — propia de Delicias Vivi */
 export const LEALTAD = {
-  meta: 8,                      // PENDIENTE
+  meta: 10,                     // acordado con el cliente (dic 2026)
   montoMinimo: 10000,           // acordado con el cliente (dic 2026)
   modo: "porCompra",
-  premio: "Hamburguesa gratis", // PENDIENTE
+  premio: "Un combo de regalo", // PENDIENTE: el cliente define cuál combo
   qr: true, qrMinutos: 3, esperaMinutos: 120
 };
 

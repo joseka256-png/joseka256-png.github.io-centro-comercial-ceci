@@ -150,10 +150,10 @@ export const MENU = {
 
 /* TARJETA DE REGALO — propia de Detalles Kreativos. PENDIENTE: monto, sellos y regalo. */
 export const LEALTAD = {
-  meta: 10,                     // PENDIENTE
+  meta: 10,                     // acordado con el cliente (dic 2026)
   montoMinimo: 10000,           // acordado con el cliente (dic 2026)
   modo: "porCompra",
-  premio: "Un detalle de regalo",   // PENDIENTE
+  premio: "Un regalo",          // PENDIENTE: el cliente define el premio
   qr: true, qrMinutos: 3, esperaMinutos: 120
 };
 

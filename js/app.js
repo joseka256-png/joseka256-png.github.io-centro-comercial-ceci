@@ -183,6 +183,10 @@ $("#datosVisita").innerHTML = `
   <div class="dato">${ico("tel")}<div><b>Teléfono del centro comercial</b><a href="tel:${CENTRO.telefono.replace("-", "")}">${esc(CENTRO.telefono)}</a></div></div>
   <div class="dato">${ico("reloj")}<div style="flex:1"><b>Horario</b>${CENTRO.horario.map(([d, h]) => `<div class="horario-fila"><span>${esc(d)}</span><span>${esc(h)}</span></div>`).join("")}</div></div>
   <div class="dato">${ico("pago")}<div><b>Formas de pago</b><span>${CENTRO.pagos.map(esc).join(" · ")}</span></div></div>
+  <div class="como-llegar">
+    <a class="btn btn-waze" href="${CENTRO.wazeUrl}" target="_blank" rel="noopener">${ico("ruta")} Ir con Waze</a>
+    <a class="btn btn-mapas" href="${CENTRO.mapsUrl}" target="_blank" rel="noopener">${ico("pin")} Google Maps</a>
+  </div>
   <img class="fachada" src="assets/img/fachada.webp" alt="Fachada del Centro Comercial Ceci's" loading="lazy">`;
 $("#mapa").src = CENTRO.mapaEmbed;
 $("#btnLocal").href = wa(CENTRO.whatsapp, "Hola, quisiera información sobre locales o publicidad en Ceci's.");
