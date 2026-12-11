@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de temporadas · Ceci's</title>
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+  :root{--naranja:#E4672B;--tinta:#2A1D14;--tinta-2:#6B5A4C;--linea:#EADCCB;--crema:#FFF8EF;--verde:#1FAF55;--rojo:#B3261E}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--crema)}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  h2{font-size:1.1rem;margin:0 0 12px}
+  .sub{color:var(--tinta-2);margin:0 0 22px}
+  .caja{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 8px 24px -18px rgba(0,0,0,.25)}
+  label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 6px}
+  input[type=email],input[type=password],input[type=text],select{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--linea);border-radius:12px;background:var(--crema)}
+  input:focus,select:focus{outline:none;border-color:var(--naranja);background:#fff}
+  button{font:700 1rem system-ui,sans-serif;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--naranja);color:#fff}
+  button.sec{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
+  button:disabled{opacity:.5;cursor:default}
+  .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .modo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modo label{margin:0;display:flex;gap:10px;align-items:flex-start;padding:14px;border:1.5px solid var(--linea);border-radius:14px;cursor:pointer;font-weight:500}
+  .modo label:has(input:checked){border-color:var(--naranja);background:#FFF1E8}
+  .modo b{display:block}
+  .modo small{color:var(--tinta-2)}
+  .hoy{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#F3EDE5;font-weight:600}
+  .punto{width:12px;height:12px;border-radius:50%;background:#bbb;flex:none}
+  .punto.on{background:var(--verde);box-shadow:0 0 0 4px rgba(31,175,85,.18)}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  td,th{padding:9px 6px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}
+  th{color:var(--tinta-2);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+  td input{padding:8px 10px}
+  .msg{margin-top:12px;font-weight:600}
+  .msg.ok{color:var(--verde)} .msg.error{color:var(--rojo)}
+  .oculto{display:none!important}
+  a{color:var(--naranja)}
+  @media (max-width:560px){
+    .modo{grid-template-columns:1fr}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tr{padding:12px 0;border-bottom:1px solid var(--linea)}
+    td{border:0;padding:3px 0}
+    td:nth-child(1){display:inline}
+    td:nth-child(2){display:inline;color:var(--tinta-2);margin-left:6px}
+    td:nth-child(2)::before{content:"· "}
+    td:nth-child(3){margin-top:8px}
+    td:nth-child(4){font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel de temporadas</h1>
+  <p class="sub">Centro Comercial Ceci's · adornos y mensajes por fecha en todo el sitio.</p>
+
+  <section class="caja" id="vistaLogin">
+    <h2>Ingresar</h2>
+    <form id="formLogin">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <div class="fila" style="margin-top:16px"><button type="submit">Entrar</button></div>
+      <p class="msg error" id="msgLogin"></p>
+    </form>
+  </section>
+
+  <div id="vistaPanel" class="oculto">
+    <section class="caja">
+      <div class="hoy"><span class="punto" id="puntoHoy"></span><span id="textoHoy">Cargando…</span></div>
+    </section>
+
+    <section class="caja">
+      <h2>Modo</h2>
+      <div class="modo">
+        <label><input type="radio" name="modo" value="auto"><span><b>Automático</b><small>Se enciende y apaga solo según el calendario de abajo.</small></span></label>
+        <label><input type="radio" name="modo" value="manual"><span><b>Manual</b><small>Vos elegís qué se ve, sin importar la fecha.</small></span></label>
+      </div>
+      <div id="cajaManual" class="oculto">
+        <label for="manual">¿Qué se ve en el sitio?</label>
+        <select id="manual"></select>
+      </div>
+    </section>
+
+    <section class="caja">
+      <h2>Calendario y mensajes</h2>
+      <table>
+        <thead><tr><th>Temporada</th><th>Fechas</th><th>Mensaje de la cintilla</th><th></th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <p class="sub" style="margin:12px 0 0;font-size:.88rem">Dejá un mensaje vacío para mostrar solo los adornos, sin cintilla. "Ver" abre el sitio con esa temporada <b>sin guardar nada</b>.</p>
+    </section>
+
+    <div class="fila">
+      <button id="guardar">Guardar cambios</button>
+      <a href="/" target="_blank" rel="noopener">Abrir el sitio</a>
+      <span style="flex:1"></span>
+      <button class="sec" id="salir" type="button">Salir</button>
+    </div>
+    <p class="msg" id="msgPanel"></p>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { CALENDARIO, NOMBRES, MENSAJES, temaDelCalendario } from "/js/temporada-activa.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDxFvgr6sk_e9HBMLP3nb0Kuts4NcvMWAM",
+  authDomain: "cecis-cartago.firebaseapp.com",
+  projectId: "cecis-cartago",
+  storageBucket: "cecis-cartago.firebasestorage.app",
+  messagingSenderId: "942252086256",
+  appId: "1:942252086256:web:f29579864b014698de4335"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const ref = doc(db, "sitio", "temporada");
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "set", "oct", "nov", "dic"];
+const fecha = md => { const [m, d] = md.split("-").map(Number); return `${d} ${MESES[m - 1]}`; };
+
+// --- tabla del calendario ---
+const orden = CALENDARIO.map(c => c.tema);
+$("tabla").innerHTML = CALENDARIO.map(c => `<tr>
+  <td><b>${esc(NOMBRES[c.tema])}</b></td>
+  <td>${fecha(c.desde)} – ${fecha(c.hasta)}</td>
+  <td><input type="text" maxlength="80" data-tema="${c.tema}"></td>
+  <td><a href="/?temporada=${c.tema}" target="_blank" rel="noopener">Ver</a></td></tr>`).join("");
+$("manual").innerHTML = `<option value="">Apagado (sin adornos)</option>` + orden.map(t => `<option value="${t}">${esc(NOMBRES[t])}</option>`).join("");
+
+const modoActual = () => document.querySelector("input[name=modo]:checked")?.value || "auto";
+function pintarHoy() {
+  const tema = modoActual() === "manual" ? $("manual").value : temaDelCalendario();
+  $("cajaManual").classList.toggle("oculto", modoActual() !== "manual");
+  $("puntoHoy").classList.toggle("on", !!tema);
+  $("textoHoy").textContent = tema
+    ? `Hoy se ve: ${NOMBRES[tema]} (${modoActual() === "manual" ? "manual" : "automático"})`
+    : `Hoy no se ve ninguna temporada (${modoActual() === "manual" ? "apagado a mano" : "no toca según el calendario"})`;
+}
+document.querySelectorAll("input[name=modo]").forEach(r => r.addEventListener("change", pintarHoy));
+$("manual").addEventListener("change", pintarHoy);
+
+async function cargar() {
+  const s = await getDoc(ref);
+  const d = s.exists() ? s.data() : { modo: "auto", manual: "", mensajes: {} };
+  document.querySelector(`input[name=modo][value=${d.modo === "manual" ? "manual" : "auto"}]`).checked = true;
+  $("manual").value = d.manual || "";
+  document.querySelectorAll("[data-tema]").forEach(i => { i.value = (d.mensajes && d.mensajes[i.dataset.tema]) ?? MENSAJES[i.dataset.tema]; });
+  pintarHoy();
+}
+
+$("guardar").addEventListener("click", async () => {
+  const msg = $("msgPanel"); msg.className = "msg"; msg.textContent = "Guardando…";
+  $("guardar").disabled = true;
+  const mensajes = {};
+  document.querySelectorAll("[data-tema]").forEach(i => { mensajes[i.dataset.tema] = i.value.trim().slice(0, 80); });
+  try {
+    await setDoc(ref, { modo: modoActual(), manual: modoActual() === "manual" ? $("manual").value : "", mensajes, actualizado: serverTimestamp(), por: auth.currentUser.uid });
+    msg.className = "msg ok";
+    msg.textContent = "Listo. Los visitantes lo ven en menos de 5 minutos (al abrir el sitio de nuevo).";
+  } catch (e) {
+    msg.className = "msg error";
+    msg.textContent = "No se pudo guardar: " + (e.code === "permission-denied" ? "este usuario no es administrador." : e.message);
+  } finally { $("guardar").disabled = false; }
+});
+
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault(); $("msgLogin").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("correo").value.trim(), $("clave").value); }
+  catch { $("msgLogin").textContent = "Correo o contraseña incorrectos."; }
+});
+$("salir").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, async u => {
+  if (!u) { $("vistaLogin").classList.remove("oculto"); $("vistaPanel").classList.add("oculto"); return; }
+  const esAdmin = (await getDoc(doc(db, "admins", u.uid)).catch(() => null))?.exists();
+  if (!esAdmin) { await signOut(auth); $("msgLogin").textContent = "Este usuario no tiene acceso al panel."; return; }
+  $("vistaLogin").classList.add("oculto"); $("vistaPanel").classList.remove("oculto");
+  await cargar();
+});
+</script>
+</body>
+</html>

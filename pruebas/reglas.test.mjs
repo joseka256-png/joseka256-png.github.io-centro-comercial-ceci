@@ -40,6 +40,7 @@ beforeEach(async () => {
     await setDoc(doc(db, "staff", "cajaDV"), { nombre: "Caja Delicias Vivi", negocio: DV });
     await setDoc(doc(db, "staff", "cajaDK"), { nombre: "Caja Detalles Kreativos", negocio: DK });
     await setDoc(doc(db, "staff", "duenio"), { nombre: "Dueño", negocio: "*" });
+    await setDoc(doc(db, "admins", "jose"), { nombre: "ISCR Tech" });
     for (const neg of [MP, DV, DK]) for (const t of [TEL, OTRO])
       await setDoc(ref(db, neg, "tarjetas", t), { nombre: "Cliente " + t, telefono: t, sellos: 2, canjes: 0, acepto: true,
         aceptoFecha: Timestamp.now(), creada: Timestamp.now(), actualizada: Timestamp.now() });
@@ -166,4 +167,33 @@ test("Detalles Kreativos sella solo en su negocio, y los otros no sellan en el s
 test("Detalles Kreativos respeta su propia meta de sellos", async () => {
   await assertSucceeds(sumarSello(como("cajaDK"), DK, TEL, META[DK]));
   await assertFails(sumarSello(como("cajaDK"), DK, OTRO, META[DK] + 1));
+});
+
+// ---------- Panel de temporadas: sitio/temporada ----------
+const temporada = (uid, extra = {}) => ({ modo: "manual", manual: "amor", mensajes: { amor: "¡Feliz 14!" },
+  actualizado: serverTimestamp(), por: uid, ...extra });
+
+test("cualquiera puede leer la temporada (la usa todo el sitio)", async () => {
+  await env.withSecurityRulesDisabled(ctx => setDoc(doc(ctx.firestore(), "sitio", "temporada"), { modo: "auto", manual: "", mensajes: {} }));
+  await assertSucceeds(getDoc(doc(cliente(), "sitio", "temporada")));
+});
+
+test("solo un administrador cambia la temporada", async () => {
+  await assertSucceeds(setDoc(doc(como("jose"), "sitio", "temporada"), temporada("jose")));
+  await assertFails(setDoc(doc(cliente(), "sitio", "temporada"), temporada("nadie")));
+  await assertFails(setDoc(doc(como("cajaMP"), "sitio", "temporada"), temporada("cajaMP")));
+  await assertFails(setDoc(doc(como("duenio"), "sitio", "temporada"), temporada("duenio")));
+});
+
+test("la temporada solo acepta valores válidos", async () => {
+  await assertFails(setDoc(doc(como("jose"), "sitio", "temporada"), temporada("jose", { manual: "halloween" })));
+  await assertFails(setDoc(doc(como("jose"), "sitio", "temporada"), temporada("jose", { modo: "otro" })));
+  await assertFails(setDoc(doc(como("jose"), "sitio", "temporada"), temporada("jose", { extra: 1 })));
+  await assertFails(setDoc(doc(como("jose"), "sitio", "temporada"), temporada("otro")));   // "por" debe ser quien guarda
+});
+
+test("nadie lee ni crea administradores desde el sitio", async () => {
+  await assertSucceeds(getDoc(doc(como("jose"), "admins", "jose")));
+  await assertFails(getDoc(doc(como("cajaMP"), "admins", "jose")));
+  await assertFails(setDoc(doc(como("cajaMP"), "admins", "cajaMP"), { nombre: "x" }));
 });

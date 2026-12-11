@@ -64,6 +64,27 @@ const vars = {
         && get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.negocio in [neg, '*']` : "",
   reglasRuta: FIREBASE?.prefijo ? `/${FIREBASE.prefijo}/$(neg)` : "",
   reglasCierra: FIREBASE?.prefijo ? `    }  // fin /${FIREBASE.prefijo}/{neg}
+
+    // ---------- Panel de temporadas (solo administradores de ISCR Tech) ----------
+    // /admins/{uid}: { nombre }. Se crean a mano en la consola. Nadie más puede leerlos ni escribirlos.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    // /sitio/temporada: la lee todo el sitio (es pública); solo un administrador la cambia.
+    match /sitio/temporada {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['modo', 'manual', 'mensajes', 'actualizado', 'por'])
+        && request.resource.data.modo in ['auto', 'manual']
+        && request.resource.data.manual in ['', 'navidad', 'amor', 'madres', 'nino', 'independencia']
+        && request.resource.data.mensajes is map
+        && request.resource.data.mensajes.size() <= 6
+        && request.resource.data.actualizado == request.time
+        && request.resource.data.por == request.auth.uid;
+    }
 ` : "",
   // Reglas de sellos: con varios negocios, cada uno con sus números (construir.mjs pasa LEALTAD_TODOS)
   ...(() => {

@@ -44,7 +44,8 @@ if (reales.length) {
     headers: [
       { source: "**/*.@(jpg|jpeg|png|webp|svg|ttf|woff2)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
       { source: "**/*.@(html|js|css)", headers: [{ key: "Cache-Control", value: "no-cache" }] },
-      { source: "/*/personal", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }
+      { source: "/*/personal", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/admin/**", headers: [{ key: "X-Robots-Tag", value: "noindex" }, { key: "Cache-Control", value: "no-cache" }] }
     ]
   };
   writeFileSync(join(RAIZ, "firebase.json"), JSON.stringify({ hosting, firestore: { rules: "firestore.rules" } }, null, 2) + "\n");
