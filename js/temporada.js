@@ -44,13 +44,21 @@ function particulas(capa, simbolos, { cantidad, sube = false, tam = [14, 26] }) 
   }
 }
 
-function cintilla(texto, fondo, luces = 0) {
+function cintilla(texto, fondo, luces = 0, tema = "") {
   if (!texto && !luces) return;
   const c = document.createElement("div");
   c.className = "tmp-cinta" + (luces ? " con-luces" : "");
   c.style.background = fondo;
   if (!texto) c.style.padding = "30px 0 0";
   c.textContent = texto || "";
+  if (texto && tema === "navidad") {      // letra de temporada (Berkshire Swash, licencia OFL)
+    const f = new FontFace("Temporada Navidad", 'url(/assets/fuentes/temporadas/navidad.woff2) format("woff2")', { display: "swap" });
+    document.fonts.add(f);
+    f.load().catch(() => {});
+    c.style.fontFamily = '"Temporada Navidad", system-ui, sans-serif';
+    c.style.fontSize = "1.15rem";
+    c.style.fontWeight = "400";
+  }
   if (luces) {
     const l = document.createElement("div");
     l.className = "tmp-luces";
@@ -73,7 +81,7 @@ if (tema) {
   if (tema === "navidad") {
     particulas(capa, ["❄", "❅", "❆"], { cantidad: movil ? 14 : 26, tam: [10, 20] });
     capa.style.color = "#BFD9F2";
-    cintilla(TEMPORADA.mensaje, "#B71C1C", movil ? 14 : 30);
+    cintilla(TEMPORADA.mensaje, "#B71C1C", movil ? 14 : 30, "navidad");
   } else if (tema === "amor") {
     particulas(capa, ["❤", "💕", "❤", "💖"], { cantidad: movil ? 10 : 18, sube: true, tam: [14, 28] });
     capa.style.color = "#E91E63";
